@@ -67,19 +67,42 @@
   white-space: nowrap;
 }
 
-/* A light module panel of powder-coated aluminium with a bevelled edge. Focus rings on it are
-   dark, because the accent is too light there. */
+/* A light module panel of powder-coated aluminium with a bevelled edge, a little worn: flecks in
+   the coating, grime along the edges and now and then a scratch. No blotches: on a panel they look
+   like fingerprints. Panels next to each other show the scratches from different spots of their
+   tile (--wear), picked so that a page shows only a few, running different ways. Focus rings on
+   it are dark, because the accent is too light there. */
 @utility panel {
+  --wear: -820px -140px;
   border-radius: 3px;
   background-color: var(--color-panel);
   background-image:
-    var(--grain), linear-gradient(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 140px);
+    var(--scratches-dark), var(--specks-dark), var(--grain),
+    linear-gradient(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 140px);
+  background-position:
+    var(--wear),
+    0 0,
+    0 0,
+    0 0;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.8),
     inset 0 -1px 0 rgb(0 0 0 / 0.12),
+    inset 0 0 22px rgb(84 70 44 / 0.09),
     0 1px 0 rgb(0 0 0 / 0.55),
     0 16px 32px -20px rgb(0 0 0 / 0.9);
   color: var(--color-panel-fg);
+
+  &:nth-child(2n) {
+    --wear: -700px -840px;
+  }
+
+  &:nth-child(3n) {
+    --wear: -320px -320px;
+  }
+
+  &:nth-child(4n) {
+    --wear: -560px -540px;
+  }
 
   & :focus-visible {
     outline-color: var(--color-panel-fg);
@@ -112,29 +135,51 @@
 }
 
 @layer base {
+  /* Textures, so that surfaces look made and used rather than flat. Each tile is drawn once by
+     the browser from a small SVG; noise filters run in sRGB and cover the whole tile, so the tiles
+     join without seams. */
   :root {
-    /* Fine grain of powder coating, for panels and the cabinet. */
+    /* Fine grain of powder coating, for the page, the panels and the cabinet. */
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.08'/%3E%3C/svg%3E");
+
+    /* Flecks in the coating and specks of dust: sparse dots where the noise peaks. */
+    --specks-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='s' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .13 0 0 0 0 .12 18 0 0 0 -13.4'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23s)' opacity='.26'/%3E%3C/svg%3E");
+    --specks-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='s' x='0' y='0' width='1' height='1' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.6' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 18 0 0 0 -13.4'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23s)' opacity='.18'/%3E%3C/svg%3E");
+
+    /* Streaks of brushed aluminium, along the rails. */
+    --brushed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='44'%3E%3Cfilter id='b' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.003 .5' numOctaves='2' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='480' height='44' filter='url(%23b)' opacity='.22'/%3E%3C/svg%3E");
+
+    /* A few scratches on a tile of 1000px, so that a panel shows one at most. Each is a groove that
+       tapers at both ends, frays, breaks into pieces and skips where the tip bounced, with finer
+       lines of grit beside it, dark with a lit edge under it. The shapes carry all of that
+       themselves, without filters, so they stay sharp at any zoom. */
+    --scratches-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Cdefs%3E%3Cg id='s'%3E%3Cpath opacity='.5' d='M34.1 71.5L37.5 73.8L41 76.1L44.6 77.9L48.2 80.2L51.6 82.1L55.2 83.7L58.9 85.6L62.5 87.6L66.2 89.4L66.2 89.4L62.6 87.3L59.1 85.2L55.5 83.3L52.1 81L48.5 79.1L45 77.1L41.3 75.3L37.8 73.2L34.1 71.5Z'/%3E%3Cpath opacity='.6' d='M67.5 91.3L70.8 93.3L74.1 95.3L77.4 97.3L80.7 99.4L84.1 101.4L87.3 103.4L90.6 105.4L90.6 105.4L87.5 103.1L84.3 100.8L81 98.7L77.9 96.6L74.5 94.7L71.1 93.1L67.5 91.3Z'/%3E%3Cpath opacity='.5' d='M93 106.4L96 109.2L99.1 111.6L102.5 113.5L106.1 115.3L109.7 116.7L113.6 117.7L113.6 117.7L110 116L106.5 114.3L102.9 112.6L99.5 110.4L96.3 108.5L93 106.4Z'/%3E%3Cpath opacity='.4' d='M81.6 100L85 102.2L88.7 104.1L92.3 106.1L95.9 107.9L95.9 107.9L92.4 105.7L88.9 103.7L85.2 101.8L81.6 100Z'/%3E%3Cpath opacity='.6' d='M63.1 89.1L67.8 91.6L72.5 94.2L77.2 96.6L81.9 99.1L86.6 101.5L91.3 103.9L96 106.4L96 106.4L91.5 103.7L86.9 101.1L82.2 98.5L77.4 96L72.7 93.7L68 91.3L63.1 89.1Z'/%3E%3Cpath opacity='.3' d='M42 78.8L46.2 81.6L50.4 84.5L54.7 87.4L58.9 90.2L63.1 92.9L67.4 95.8L71.6 98.6L71.6 98.6L67.5 95.7L63.3 92.7L59.1 89.9L54.9 86.9L50.7 84.1L46.4 81.5L42 78.8Z'/%3E%3Cpath opacity='.6' d='M119.4 122.5L123.9 125.1L128.5 127.7L133 130.3L137.6 132.9L142.2 135.4L146.7 137.9L151.3 140.4L155.9 142.8L155.9 142.8L151.4 140.1L146.9 137.5L142.4 134.9L137.9 132.5L133.3 129.8L128.7 127.4L124 124.8L119.4 122.5Z'/%3E%3Cpath opacity='.6' d='M607 386.4L608.6 382.7L609.8 379.2L611.2 375.8L613.1 372.2L614.7 368.7L616.6 365.3L616.6 365.3L614.1 368.4L612.3 371.7L610.1 375.2L608.7 378.9L607.7 382.5L607 386.4Z'/%3E%3Cpath opacity='.9' d='M619.9 360.6L621.3 357.2L622.6 353.8L624.1 350.4L625.6 346.9L626.9 343.6L628.4 340.2L628.4 340.2L626.4 343.4L624.6 346.7L623.2 350L622 353.5L620.8 357L619.9 360.6Z'/%3E%3Cpath opacity='.6' d='M630.7 339.2L632.9 335.6L635.3 332L636.9 328.2L638.7 324.3L640.1 320.4L641.3 316.4L641.3 316.4L639.5 320.1L638 324L636.2 327.8L634.1 331.7L632.5 335.4L630.7 339.2Z'/%3E%3Cpath opacity='.5' d='M625.7 353.9L628.1 349.7L630.6 345.5L632.8 341.3L635 337L637.3 332.7L639.6 328.4L641.9 324.1L644 319.8L644 319.8L641.7 324.1L639.4 328.3L637 332.5L634.7 336.7L632.4 340.9L630.1 345.3L627.8 349.5L625.7 353.9Z'/%3E%3Cpath opacity='.4' d='M643.3 314.4L645.6 310.1L647.8 305.8L650.1 301.4L652.5 297.2L654.7 292.7L656.8 288.4L659.1 284L661.3 279.7L663.5 275.3L663.5 275.3L661.2 279.6L658.9 283.9L656.5 288.2L654.3 292.6L651.9 296.8L649.8 301.2L647.5 305.6L645.3 310L643.3 314.4Z'/%3E%3Cpath opacity='.7' d='M648.5 316.1L651.6 311.6L654.3 307L656.8 302.2L659 297.2L659 297.2L656.5 302L653.9 306.7L651.1 311.5L648.5 316.1Z'/%3E%3Cpath opacity='.6' d='M618.5 355L621.1 350.9L623.6 346.8L625.9 342.6L628.2 338.3L630.3 334L632.5 329.7L634.5 325.3L634.5 325.3L632.2 329.6L630 333.8L627.6 338L625.3 342.3L623.1 346.5L620.8 350.7L618.5 355Z'/%3E%3Cpath opacity='.5' d='M443.1 540.3L444.1 544L445.2 547.6L446.5 551.3L447.6 554.7L449 558.2L450.8 561.6L452.5 565L452.5 565L451.2 561.5L449.7 557.9L448.6 554.3L446.9 550.9L445.8 547.3L444.4 543.8L443.1 540.3Z'/%3E%3Cpath opacity='.8' d='M453.8 569.3L455.3 573.1L456.8 577L458.1 580.8L459.8 584.7L461.1 588.5L462.6 592.3L464.1 596.2L464.1 596.2L462.9 592.2L461.6 588.3L460.2 584.4L458.8 580.6L457.5 576.7L455.7 572.9L453.8 569.3Z'/%3E%3Cpath opacity='.9' d='M465 599.8L466.6 603.5L468.2 607.1L469.6 610.9L471 614.7L472 618.5L473.1 622.3L474.1 626.2L474.1 626.2L473.4 622.3L472.6 618.3L471.5 614.5L470.3 610.6L468.7 607L466.9 603.3L465 599.8Z'/%3E%3Cpath opacity='.5' d='M464 592L465.7 596.6L467.6 601.2L469.3 605.7L471.1 610.3L473.1 614.9L474.7 619.5L476.6 624.1L478.4 628.7L480.2 633.3L480.2 633.3L478.6 628.6L476.9 624L475.2 619.3L473.4 614.7L471.8 610.1L469.8 605.6L467.9 601L466 596.5L464 592Z'/%3E%3Cpath opacity='.5' d='M455.6 584.1L457.2 589L458.7 593.8L460.4 598.6L462 603.5L463.7 608.3L465.5 613.1L467.2 617.9L468.9 622.7L468.9 622.7L467.4 617.8L465.8 613L464.2 608.2L462.5 603.3L460.8 598.5L459.2 593.7L457.4 588.9L455.6 584.1Z'/%3E%3Cpath opacity='.7' d='M466.9 615.1L468.9 620L470.7 624.9L472.8 629.8L474.8 634.9L476.5 639.8L478.4 644.9L478.4 644.9L476.9 639.7L475.2 634.7L473.2 629.7L471.4 624.8L469.2 619.8L466.9 615.1Z'/%3E%3Cpath opacity='.4' d='M461.9 589.7L463.3 593.7L464.9 597.6L466.5 601.6L468.1 605.5L468.1 605.5L466.7 601.4L465.2 597.5L463.6 593.5L461.9 589.7Z'/%3E%3Cpath opacity='.5' d='M471.4 604.4L472.8 607.7L474.2 611.1L475.4 614.5L476.7 617.9L476.7 617.9L475.8 614.3L474.5 610.9L473.2 607.6L471.4 604.4Z'/%3E%3Cpath opacity='.7' d='M748.3 828.7L752.1 829.3L755.8 829L759.5 829L763.1 828.5L766.8 827.6L770.4 826.8L770.4 826.8L766.7 827L763 827.4L759.4 827.5L755.7 827.8L752 828.2L748.3 828.7Z'/%3E%3Cpath opacity='.6' d='M773.9 827L777 826.9L780 826.7L783.1 826.1L786.1 825.7L789.1 825.1L792.1 824.5L792.1 824.5L789 824.7L786 824.9L782.9 825L779.9 825.8L776.9 826L773.9 827Z'/%3E%3Cpath opacity='.6' d='M798.2 825.4L801.6 824.9L804.9 824.7L808.2 823.9L811.5 823.2L814.9 822.8L818.2 821.9L818.2 821.9L814.8 821.9L811.4 822.5L808 822.6L804.7 823.4L801.4 824.4L798.2 825.4Z'/%3E%3Cpath opacity='.9' d='M820.6 824L823.1 824.1L825.6 823.8L827.9 823.5L830.2 823L832.6 822.2L835 821.7L835 821.7L832.5 821.8L830.1 822.2L827.7 822.6L825.3 822.5L823 823.2L820.6 824Z'/%3E%3Cpath opacity='.8' d='M843.6 822.5L844.9 822.8L846.2 822.9L847.5 822.4L847.5 822.4L846.2 822.1L844.9 822L843.6 822.5Z'/%3E%3Cpath opacity='.7' d='M850.5 821.9L851.7 822.4L852.9 822.6L854.2 822.3L854.2 822.3L853 821.8L851.8 821.4L850.5 821.9Z'/%3E%3Cpath opacity='.4' d='M764.6 824L767.3 824.1L770 823.9L772.6 823.6L775.3 822.8L775.3 822.8L772.6 823.1L769.9 823.3L767.3 823.7L764.6 824Z'/%3E%3Cpath opacity='.6' d='M763.1 826.9L768.2 826.9L773.3 826.4L778.4 825.9L783.4 825.2L788.4 824.3L788.4 824.3L783.4 824.9L778.3 825.5L773.3 825.9L768.2 826.5L763.1 826.9Z'/%3E%3Cpath opacity='.6' d='M790.3 821.5L795.4 821.8L800.5 821.7L805.6 821.8L810.6 821.5L815.7 821.3L820.8 820.9L825.9 820.4L825.9 820.4L820.8 820.7L815.7 821L810.6 821.2L805.6 821.2L800.5 821.2L795.4 821.5L790.3 821.5Z'/%3E%3Cpath opacity='.7' d='M771.2 821.5L776.1 821.6L780.9 821.5L785.7 821L790.5 820.5L795.2 819.7L795.2 819.7L790.4 820.2L785.6 820.6L780.8 820.9L776 821.3L771.2 821.5Z'/%3E%3Cpath opacity='.5' d='M535 555L538.5 554.1L541.8 552.9L545.2 551.7L545.2 551.7L541.7 552.6L538.3 553.7L535 555Z'/%3E%3Cpath opacity='.2' d='M520.4 567.7L523.6 566.3L526.6 564.8L529.6 563.1L529.6 563.1L526.5 564.5L523.4 565.9L520.4 567.7Z'/%3E%3Cpath opacity='.5' d='M512.6 576.6L516.2 575.1L519.6 573.2L522.9 571.3L522.9 571.3L519.4 573L516 574.6L512.6 576.6Z'/%3E%3Cpath opacity='.3' d='M539.8 562.9L541.8 563L543.8 562.7L545.7 562.3L545.7 562.3L543.7 562.4L541.8 562.4L539.8 562.9Z'/%3E%3Cpath opacity='.3' d='M517.7 567.7L521.2 566L524.6 563.9L527.8 561.8L527.8 561.8L524.3 563.5L521 565.7L517.7 567.7Z'/%3E%3Cpath opacity='.3' d='M563.5 561.4L564.6 561.5L565.8 561.3L566.9 560.8L566.9 560.8L565.7 560.9L564.6 561L563.5 561.4Z'/%3E%3Cpath opacity='.5' d='M520.9 576.1L524.2 574.3L527.5 572.3L530.7 570.3L530.7 570.3L527.3 572L524.1 574L520.9 576.1Z'/%3E%3Cpath opacity='.2' d='M525.4 571.4L529 569.7L532.4 567.8L535.9 565.8L535.9 565.8L532.3 567.4L528.7 569.4L525.4 571.4Z'/%3E%3Cpath opacity='.3' d='M528.5 563.9L531.2 563.4L533.9 562.6L536.5 561.7L536.5 561.7L533.8 562.3L531.1 563L528.5 563.9Z'/%3E%3Cpath opacity='.2' d='M523.6 557L526 555.9L528.2 554.4L530.3 552.9L530.3 552.9L528 554.1L525.8 555.6L523.6 557Z'/%3E%3Cpath opacity='.5' d='M559.4 569.3L562.4 569.5L565.4 569.4L568.4 569.3L568.4 569.3L565.4 569.1L562.4 569.1L559.4 569.3Z'/%3E%3Cpath opacity='.4' d='M542.9 569.8L544.7 569.4L546.6 568.7L548.3 567.9L548.3 567.9L546.4 568.4L544.6 569L542.9 569.8Z'/%3E%3Cpath opacity='.5' d='M525.1 557.8L526.3 557.8L527.4 557.4L528.5 557.1L528.5 557.1L527.4 557.2L526.3 557.3L525.1 557.8Z'/%3E%3Cpath opacity='.5' d='M532.2 571.7L534.9 570.9L537.4 569.7L539.9 568.5L539.9 568.5L537.3 569.4L534.7 570.4L532.2 571.7Z'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23s' y='.7' fill='%23fff' opacity='.7'/%3E%3Cuse href='%23s' fill='%231c1c1f' opacity='.3'/%3E%3C/svg%3E");
   }
 
+  /* The page is a dark surface with grain, specks of dust and the dot grid of a cutting mat. No
+     haze: pale blotches on it look like clouds. */
   html {
     background-color: var(--color-page);
-    background-image: radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1.5px);
-    background-size: 24px 24px;
+    background-image:
+      var(--specks-light), var(--grain),
+      radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1.5px);
+    background-size:
+      auto,
+      auto,
+      24px 24px;
     color: var(--color-fg);
     color-scheme: dark;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* A warm glow over the top of the page, as from the rack's lamp. */
+  /* A warm glow over the top of the page, as from the rack's lamp, which leaves the sides of the
+     page a little darker. */
   body {
     min-height: 100dvh;
-    background-image: radial-gradient(
-      60% 560px at 85% -160px,
-      rgb(247 107 21 / 0.1),
-      transparent 70%
-    );
+    background-image:
+      radial-gradient(60% 560px at 85% -160px, rgb(247 107 21 / 0.1), transparent 70%),
+      linear-gradient(90deg, rgb(0 0 0 / 0.2), transparent 16% 84%, rgb(0 0 0 / 0.2));
     background-repeat: no-repeat;
   }
 
@@ -168,7 +213,8 @@
   background-color: var(--color-rail);
   background-image:
     linear-gradient(transparent 9px, rgb(0 0 0 / 0.16) 9px 13px, transparent 13px),
-    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0.2));
+    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0.2)),
+    var(--brushed);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.35),
     inset 0 -1px 0 rgb(0 0 0 / 0.3);
@@ -436,6 +482,82 @@
   background:
     var(--tick) center / 1px 100% no-repeat,
     var(--tick) bottom / 7px 1px no-repeat;
+}
+
+/* Stickers, few and far between: a QC sticker on the last module of a rack and a strip of
+   label-maker tape on the blank panel of a project page. Both are decoration that the pointer
+   passes through. */
+.sticker-qc,
+.dymo {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Cream paper with an orange ring, a little shiny, pressed on at an angle. */
+.sticker-qc {
+  --paper: #efe7cc;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.55), transparent 55%), var(--grain);
+  box-shadow:
+    inset 0 0 0 2.5px var(--paper),
+    inset 0 0 0 3.5px var(--color-accent),
+    0 1px 1px rgb(0 0 0 / 0.3),
+    0 0 0 0.5px rgb(0 0 0 / 0.12);
+  color: var(--color-panel-muted);
+  font-family: var(--font-mono);
+  font-size: 6.5px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  rotate: -14deg;
+}
+
+.sticker-qc-mark {
+  color: var(--color-panel-fg);
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* Black tape with letters pressed up out of it, pale where the plastic stretched. */
+.dymo {
+  display: inline-flex;
+  padding: 4px 7px 5px 9px;
+  border-radius: 1.5px;
+  background-color: #1a1a1d;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.14), rgb(255 255 255 / 0.02) 45%, rgb(0 0 0 / 0.25)),
+    var(--grain);
+  box-shadow:
+    0 1px 1.5px rgb(0 0 0 / 0.4),
+    inset 0 0.5px 0 rgb(255 255 255 / 0.15);
+  color: rgb(238 238 232 / 0.92);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow:
+    0 -0.5px 0 rgb(255 255 255 / 0.35),
+    0 1px 0 rgb(0 0 0 / 0.7);
+  white-space: pre;
+  rotate: -3deg;
+
+  & > span {
+    display: inline-block;
+    translate: 0 var(--dy, 0);
+  }
 }
 
 /* Big outlined numerals beside a page title. */

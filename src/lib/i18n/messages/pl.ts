@@ -73,6 +73,8 @@ const pl = {
     stack: 'Zbudowany z',
     links: 'Linki',
     notes: 'Notatki o projekcie',
+    /** On the tape label of the blank panel, before the name of the site. */
+    owner: 'Własność',
     all: 'Wszystkie projekty',
     linkKinds: {
       app: 'Otwórz w przeglądarce',

@@ -67,6 +67,7 @@ const en: Messages = {
     stack: 'Built with',
     links: 'Links',
     notes: 'Notes about this project',
+    owner: 'Property of',
     all: 'All projects',
     linkKinds: {
       app: 'Open in the browser',

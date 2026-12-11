@@ -8,6 +8,7 @@
   import Knob from './rack/Knob.svelte';
   import Led from './rack/Led.svelte';
   import PanelScrews from './rack/PanelScrews.svelte';
+  import QcSticker from './rack/QcSticker.svelte';
 
   interface Props {
     project: Project;
@@ -16,9 +17,11 @@
     heading?: 'h2' | 'h3';
     /** Place in the rack; modules come in one after another in this order. */
     index?: number;
+    /** A QC sticker beside the jack. */
+    sticker?: boolean;
   }
 
-  let { project, locale, heading = 'h3', index = 0 }: Props = $props();
+  let { project, locale, heading = 'h3', index = 0, sticker = false }: Props = $props();
 
   const m = $derived(t(locale));
   const url = $derived(href(locale, 'projects', project.slug));
@@ -67,7 +70,7 @@
       <dd>{spec.value}</dd>
     {/each}
   </dl>
-  <div class="mt-auto flex flex-col items-center gap-2.5 pt-[18px]">
+  <div class="relative mt-auto flex flex-col items-center gap-2.5 pt-[18px]">
     <a
       href={url}
       class="flex min-h-11 items-center justify-center gap-2 self-stretch rounded-[3px] border-2 border-panel-fg caps text-[15px] font-bold tracking-[0.12em] transition-colors hover:bg-panel-fg hover:text-panel"
@@ -82,5 +85,8 @@
     >
       <Jack />{project.patch}
     </div>
+    {#if sticker}
+      <QcSticker class="right-1 -bottom-1" />
+    {/if}
   </div>
 </article>

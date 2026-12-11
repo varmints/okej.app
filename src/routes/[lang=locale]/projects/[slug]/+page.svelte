@@ -121,7 +121,11 @@
             <NotesList notes={data.notes} {locale} showProject={false} />
           </section>
         {/if}
-        <BlankPanel text={project.name} class="hidden lg:block" />
+        <BlankPanel
+          text={project.name}
+          label="{m.project.owner} {site.name}"
+          class="hidden lg:block"
+        />
       </aside>
     </div>
   </RackFrame>

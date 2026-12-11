@@ -25,7 +25,7 @@
 <div style:timeline-scope={timelines}>
   <div class="rack-row relative grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
     {#each projects as project, index (project.id)}
-      <ProjectModule {project} {locale} {heading} {index} />
+      <ProjectModule {project} {locale} {heading} {index} sticker={index === projects.length - 1} />
     {/each}
     {#if cableInto}
       <PatchCable color={cableInto.color} />
