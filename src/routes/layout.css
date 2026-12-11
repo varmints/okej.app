@@ -1,0 +1,1165 @@
+@import 'tailwindcss';
+
+/* Colors, fonts and motion of the Rack design. Module colors come from src/lib/content/projects.ts
+   and only mark LEDs, stripes, cables and underlines: they are never used for text. */
+@theme {
+  /* Text in Fraunces, softened and a little "wonky"; capitals in Barlow Condensed; numbers,
+     dates and specs in DM Mono. */
+  --font-serif: 'Fraunces Variable', Georgia, ui-serif, serif;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --default-font-family: var(--font-serif);
+  --default-font-variation-settings: 'SOFT' 60, 'WONK' 1;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Page */
+  --color-page: #1b1b1d;
+  --color-fg: #f2f2ee;
+  --color-fg-muted: #a1a19b;
+  --color-lede: #c9c9c4;
+  --color-line: #333337;
+  --color-edge: #5a5a5f;
+  --color-accent: #f76b15;
+  --color-accent-bright: #ff8a3d;
+
+  /* Rack hardware */
+  --color-cabinet: #111113;
+  --color-rail: #8e8e88;
+  --color-screw: #3a3a3e;
+  --color-jack: #b4b4ae;
+  --color-knob: #2c2c30;
+
+  /* Module panels */
+  --color-panel: #e4e4df;
+  --color-panel-screw: #a3a39d;
+  --color-panel-fg: #141416;
+  --color-panel-muted: #4a4a4f;
+  --color-panel-body: #2a2a2e;
+  --color-panel-line: #c9c9c3;
+  --color-panel-code: #d6d6d0;
+
+  /* Oscilloscope */
+  --color-scope: #0c1a12;
+  --color-scope-grid: #163322;
+  --color-scope-axis: #24533a;
+  --color-trace: #6ee7a0;
+}
+
+/* Condensed capitals: headings, labels, buttons and navigation. */
+@utility caps {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+/* Mono capitals for readouts: dates, numbers, module codes and specs. */
+@utility readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Text that runs down instead of across, read from the top: kickers beside page titles on wide
+   screens and the labels on the sides of a cabinet. */
+@utility vertical {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+}
+
+/* A light module panel of powder-coated aluminium with a bevelled edge. Focus rings on it are
+   dark, because the accent is too light there. */
+@utility panel {
+  border-radius: 3px;
+  background-color: var(--color-panel);
+  background-image:
+    var(--grain), linear-gradient(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0) 140px);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.8),
+    inset 0 -1px 0 rgb(0 0 0 / 0.12),
+    0 1px 0 rgb(0 0 0 / 0.55),
+    0 16px 32px -20px rgb(0 0 0 / 0.9);
+  color: var(--color-panel-fg);
+
+  & :focus-visible {
+    outline-color: var(--color-panel-fg);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-inline: 24px;
+  border-radius: 3px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition-property: color, background-color, border-color;
+  transition-duration: 200ms;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: color, background-color, border-color, translate;
+
+    &:active {
+      translate: 0 1px;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    /* Fine grain of powder coating, for panels and the cabinet. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.08'/%3E%3C/svg%3E");
+  }
+
+  html {
+    background-color: var(--color-page);
+    background-image: radial-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1.5px);
+    background-size: 24px 24px;
+    color: var(--color-fg);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* A warm glow over the top of the page, as from the rack's lamp. */
+  body {
+    min-height: 100dvh;
+    background-image: radial-gradient(
+      60% 560px at 85% -160px,
+      rgb(247 107 21 / 0.1),
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-panel-fg);
+  }
+}
+
+/* Rack hardware: the cabinet, its rails and the screws on rails and panels. */
+.cabinet {
+  background-color: var(--color-cabinet);
+  background-image: var(--grain);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.04),
+    0 28px 56px -28px rgb(0 0 0 / 0.95);
+}
+
+.rail {
+  background-color: var(--color-rail);
+  background-image:
+    linear-gradient(transparent 9px, rgb(0 0 0 / 0.16) 9px 13px, transparent 13px),
+    linear-gradient(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / 0.2));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3);
+}
+
+/* A domed screw head; --slot turns its slot. */
+.screw {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d4d4ce, #8d8d87 75%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.3),
+    0 1px 0 rgb(255 255 255 / 0.55);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 3.5px 1px;
+    border-radius: 1px;
+    background-color: rgb(0 0 0 / 0.42);
+    rotate: var(--slot, 35deg);
+  }
+}
+
+.screw-dark {
+  width: 7px;
+  height: 7px;
+  background: radial-gradient(circle at 35% 30%, #5c5c61, #26262a 75%);
+  box-shadow:
+    inset 0 0 0 0.5px rgb(0 0 0 / 0.5),
+    0 1px 0 rgb(255 255 255 / 0.2);
+
+  &::after {
+    inset: 3px 1px;
+    background-color: rgb(0 0 0 / 0.65);
+  }
+}
+
+/* An LED in the color of --led (the module color by default), with a soft halo. */
+.led {
+  --led: var(--module-color, var(--color-accent));
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--led) 40%, white),
+    var(--led) 62%
+  );
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--led) 24%, transparent);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      color-mix(in srgb, var(--led) 45%, transparent),
+      transparent 68%
+    );
+    opacity: 0.6;
+  }
+}
+
+.led-sm {
+  width: 8px;
+  height: 8px;
+
+  &::after {
+    inset: -5px;
+  }
+}
+
+.led-off {
+  background: var(--color-screw);
+  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.5);
+
+  &::after {
+    content: none;
+  }
+}
+
+/* The logo: a patch cable runs from the jack, under the name, into a second jack. Its sizes are in
+   em, so it scales with its font size; at 26px it is 44px high, enough to tap. */
+.logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.385em;
+  width: fit-content;
+  min-height: 1.7em;
+}
+
+.logo-jack {
+  width: 1em;
+  height: 1em;
+}
+
+.logo-jack-end {
+  width: 0.78em;
+  height: 0.78em;
+}
+
+/* The cable hangs from the middle of one jack to the middle of the other. It is drawn in
+   hundredths of an em: with the name in Barlow Condensed it is 5.63em wide and 0.8em deep. */
+.logo-cable {
+  position: absolute;
+  top: 50%;
+  left: 0.5em;
+  width: calc(100% - 0.89em);
+  height: 0.8em;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.logo-cord {
+  stroke: var(--color-accent);
+  stroke-width: 12;
+}
+
+/* A signal: a short bright stretch that runs along the cable. */
+.logo-pulse {
+  stroke: color-mix(in srgb, var(--color-accent-bright) 12%, white);
+  stroke-width: 6;
+  stroke-dasharray: 7 100;
+  stroke-dashoffset: 7;
+  opacity: 0;
+  filter: drop-shadow(0 0 0.09em var(--color-accent-bright));
+}
+
+.logo-plug {
+  position: absolute;
+  top: 50%;
+  left: 0.5em;
+  width: 0.6em;
+  height: 0.6em;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.logo-plug-end {
+  right: 0.39em;
+  left: auto;
+  width: 0.47em;
+  height: 0.47em;
+  translate: 50% -50%;
+}
+
+.logo-core {
+  fill: var(--color-accent);
+}
+
+.logo-blink {
+  fill: color-mix(in srgb, var(--color-accent-bright) 12%, white);
+  opacity: 0;
+}
+
+/* Knob pointers point at --angle; scale marks show the travel from -135° to 135°. */
+.knob-pointer {
+  transform: rotate(var(--angle));
+  transform-origin: 26px 26px;
+}
+
+/* A ruler with minor and major marks, between a rack's heading and its note. */
+.ruler {
+  background:
+    repeating-linear-gradient(90deg, var(--color-edge) 0 1px, transparent 1px 48px) left bottom /
+      100% 9px no-repeat,
+    repeating-linear-gradient(90deg, var(--color-line) 0 1px, transparent 1px 8px) left bottom /
+      100% 5px no-repeat,
+    linear-gradient(var(--color-line), var(--color-line)) left bottom / 100% 1px no-repeat;
+}
+
+/* A label on a side of a cabinet, between two lines that end in ticks, like a dimension on a
+   drawing. Its display comes from the markup: the label is only shown on wide screens. */
+.cheek {
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 40px;
+  padding-block: 22px;
+  color: var(--color-fg-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+
+  &::before,
+  &::after {
+    --tick: linear-gradient(var(--color-edge), var(--color-edge));
+    content: '';
+    flex: 1;
+    width: 7px;
+    min-height: 16px;
+    background:
+      var(--tick) center / 1px 100% no-repeat,
+      var(--tick) top / 7px 1px no-repeat;
+  }
+
+  &::after {
+    background-position: center, bottom;
+  }
+}
+
+/* Big letters in outline, running down: on blank panels and beside a note. --letters is the
+   color of the outline. */
+.outline-letters {
+  color: transparent;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  -webkit-text-stroke: 1.5px var(--letters);
+  user-select: none;
+}
+
+/* A blank panel, as racks have over unused space, takes the height left in a column of panels.
+   Its letters grow with that height, in the module's color; with too little height left the
+   panel is not shown at all. --chars is the number of letters. */
+.blank-slot {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+}
+
+.blank {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.blank-letters {
+  --letters: var(--module-color, var(--color-panel-screw));
+  flex: 1;
+  align-self: center;
+  font-size: min(150px, calc((100cqh - 80px) / (var(--chars) * 0.54)));
+  text-align: center;
+}
+
+@container (height < 180px) {
+  .blank {
+    display: none;
+  }
+}
+
+/* The line from a vertical kicker down along the title beside it, ending in a tick. */
+.kicker-line {
+  --tick: linear-gradient(var(--color-edge), var(--color-edge));
+  width: 7px;
+  background:
+    var(--tick) center / 1px 100% no-repeat,
+    var(--tick) bottom / 7px 1px no-repeat;
+}
+
+/* Big outlined numerals beside a page title. */
+.outline-numeral {
+  color: transparent;
+  font-family: var(--font-display);
+  font-size: clamp(120px, 15vw, 200px);
+  font-weight: 700;
+  line-height: 0.78;
+  letter-spacing: 0.02em;
+  -webkit-text-stroke: 1px var(--color-edge);
+  user-select: none;
+}
+
+/* An underline that draws itself under a link's text. */
+.line-in {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 2px;
+  box-decoration-break: clone;
+}
+
+a:hover .line-in,
+a:focus-visible .line-in,
+a.line-in:hover,
+a.line-in:focus-visible {
+  background-size: 100% 2px;
+}
+
+/* Main navigation: the accent bar under the current section and under the pointer. */
+.nav-label {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -7px;
+    height: 2px;
+    background-color: var(--color-accent);
+    scale: 0 1;
+    transform-origin: left;
+  }
+}
+
+a:hover > * > .nav-label::after,
+a[aria-current] > * > .nav-label::after {
+  scale: 1 1;
+}
+
+/* The columns of a notes list: number, LED, title and date, with the project under the title. A
+   narrow list has no date column: the date goes on the project's line, at its right. */
+.note-grid {
+  display: grid;
+  grid-template-areas:
+    'num led title'
+    '. . meta';
+  grid-template-columns: 22px 8px minmax(0, 1fr);
+  column-gap: 12px;
+}
+
+@container (width >= 28rem) {
+  .note-grid {
+    grid-template-areas:
+      'num led title date'
+      '. . meta .';
+    grid-template-columns: 22px 8px minmax(0, 1fr) 84px;
+  }
+}
+
+/* A row of a notes list, lit on hover. */
+.note-row {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 -12px;
+    z-index: -1;
+    border-radius: 3px;
+    background-color: var(--color-panel-code);
+    opacity: 0;
+  }
+
+  &:hover::before {
+    opacity: 0.75;
+  }
+}
+
+/* Phones. The page is laid out like the panel of a synthesizer rather than a list: the navigation
+   is a row of keys, readouts sit in a strip like the fields of a display, and the modules of a
+   rack stand side by side in a row that scrolls sideways. */
+.rack-cable,
+.rack-steps {
+  display: none;
+}
+
+@media (width < 40rem) {
+  /* The main navigation as a row of keys, like the steps of a sequencer: the key of the current
+     section is pressed and its LED lit. Two by two on the narrowest screens, four from 360px. */
+  .nav-keys {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    border: 1px solid var(--color-line);
+    border-radius: 5px;
+    background-color: var(--color-cabinet);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
+    font-size: 14px;
+    letter-spacing: 0.07em;
+  }
+
+  .nav-key {
+    display: flex;
+    min-height: 54px;
+    padding-inline: 7px;
+    border-radius: 3px;
+    color: var(--color-lede);
+
+    &[aria-current],
+    &:active {
+      background-color: var(--color-knob);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+      color: var(--color-fg);
+    }
+  }
+
+  .nav-key-face {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .nav-label::after {
+    content: none;
+  }
+
+  /* Readouts in one strip, like the fields of a display. */
+  .readout-strip {
+    flex-wrap: nowrap;
+    gap: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 5px;
+    background-color: var(--color-cabinet);
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
+    font-size: 11px;
+
+    & > li {
+      flex: 1 1 auto;
+      justify-content: center;
+      min-height: 40px;
+      padding-inline: 8px;
+    }
+
+    & > li + li {
+      border-left: 1px solid var(--color-line);
+    }
+  }
+
+  /* The modules of a rack in one row that scrolls sideways and stops at each module. The row
+     reaches the edges of the cabinet, and the next module shows at the right. */
+  .rack-row {
+    display: flex;
+    gap: 12px;
+    margin-inline: -12px;
+    padding: 0 12px 34px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 12px;
+    scrollbar-color: var(--color-edge) transparent;
+    scrollbar-width: thin;
+
+    /* A finger needs no scrollbar: the LEDs under the row show where it is. */
+    @media (pointer: coarse) {
+      scrollbar-width: none;
+    }
+
+    & > .module {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      view-timeline: var(--rack-timeline) inline;
+      view-timeline-inset: 0;
+    }
+  }
+
+  /* The patch cable from the jack of the first module into the second, sagging under the row.
+     A jack's center is 49px above the bottom of its module, in the middle of it. */
+  .rack-cable {
+    display: block;
+    position: absolute;
+    bottom: 1px;
+    left: calc(12px + (100% - 24px) * 0.41);
+    width: calc((100% - 24px) * 0.82 + 12px);
+    height: 82px;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  /* An LED for each module under the row; the one in view lights up (see the motion below). */
+  .rack-steps {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    color: var(--color-fg-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+
+  .rack-step {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+}
+
+@media (22.5rem <= width < 40rem) {
+  .nav-keys {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* How far through an article the reader is, in the module's color. Only where scroll-driven
+   animations work and motion is welcome; elsewhere the bar is not shown. */
+.read-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .read-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 40;
+      height: 3px;
+      background-color: var(--module-color, var(--color-accent));
+      scale: 0 1;
+      transform-origin: 0 50%;
+      animation: read-progress auto linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes read-progress {
+  to {
+    scale: 1 1;
+  }
+}
+
+/* Motion. Everything that moves by itself stops within five seconds; with reduced motion
+   nothing moves at all. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes grow-x {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes led-pulse {
+  50% {
+    opacity: 0.12;
+  }
+}
+
+@keyframes knob-sweep {
+  from {
+    transform: rotate(-135deg);
+  }
+}
+
+@keyframes scope-scroll {
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+/* The same scroll, restarted when the pointer rests on the screen. */
+@keyframes scope-scroll-hover {
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+@keyframes scope-power {
+  0% {
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.7;
+  }
+
+  12% {
+    opacity: 0.15;
+  }
+
+  24% {
+    opacity: 1;
+  }
+}
+
+@keyframes trace-draw {
+  from {
+    stroke-dashoffset: 2200;
+  }
+}
+
+@keyframes scope-sweep {
+  to {
+    transform: translateX(760px);
+  }
+}
+
+@keyframes cable-drop {
+  0% {
+    transform: scaleY(0.4);
+    opacity: 0;
+  }
+
+  50% {
+    transform: scaleY(1.06);
+    opacity: 1;
+  }
+
+  72% {
+    transform: scaleY(0.97);
+  }
+}
+
+/* The cable of the logo bounces when the pointer comes to rest on it. */
+@keyframes logo-sway {
+  30% {
+    transform: scaleY(1.16);
+  }
+
+  55% {
+    transform: scaleY(0.93);
+  }
+
+  78% {
+    transform: scaleY(1.04);
+  }
+}
+
+@keyframes logo-pulse {
+  from {
+    stroke-dashoffset: 7;
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+}
+
+/* The same signal, then a pause, for running again and again. */
+@keyframes logo-pulse-loop {
+  0% {
+    stroke-dashoffset: 7;
+    opacity: 1;
+  }
+
+  55% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+
+  56%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+@keyframes logo-blink {
+  20% {
+    opacity: 0.9;
+  }
+}
+
+/* The blink as the looped signal reaches the second jack. */
+@keyframes logo-blink-loop {
+  0%,
+  45%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes logo-lit {
+  from {
+    fill: var(--color-screw);
+  }
+}
+
+@keyframes rack-step {
+  from,
+  to {
+    opacity: 1;
+    color: var(--color-fg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Content rises into place when a page opens, in the order of --i. */
+  .rise {
+    animation: rise 700ms var(--ease-out-quint) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  /* Further down, it rises as it scrolls into view. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 180px;
+    }
+  }
+
+  /* Stripes and rulers fill from the left. */
+  .stripe,
+  .ruler {
+    transform-origin: left;
+    animation: grow-x 900ms var(--ease-out-quint) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms + 250ms);
+  }
+
+  /* LEDs pulse twice and stay lit; the pointer on a module brightens its LED. */
+  .led::after {
+    animation: led-pulse 2.4s ease-in-out 2;
+    animation-delay: calc(var(--i, 0) * -0.6s);
+    transition: scale 300ms var(--ease-out-quint);
+  }
+
+  .module:hover .led::after {
+    scale: 1.35;
+  }
+
+  /* Knobs sweep to their positions when the page opens and turn a little on hover. */
+  .knob-pointer {
+    animation: knob-sweep 1.1s var(--ease-out-quint) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+    transition: transform 400ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .module:hover .knob-pointer {
+    transform: rotate(calc(var(--angle) + 24deg));
+  }
+
+  /* The oscilloscope powers on, draws its trace and runs it for three periods; it runs again
+     while the pointer rests on it. */
+  .scope-screen {
+    animation: scope-power 700ms linear backwards;
+  }
+
+  .scope-line {
+    stroke-dasharray: 2200;
+    animation: trace-draw 1.6s var(--ease-out-quint) 300ms backwards;
+  }
+
+  .scope-trace {
+    animation: scope-scroll 1.6s linear 3;
+  }
+
+  .scope:hover .scope-trace {
+    animation: scope-scroll-hover 1.6s linear infinite;
+  }
+
+  .scope-sweep {
+    animation: scope-sweep 1.8s ease-in-out 500ms;
+  }
+
+  /* The patch cable drops into place, swinging a little. */
+  .cable-path {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: cable-drop 1s ease-out 450ms backwards;
+  }
+
+  /* On phones, of the LEDs under a rack's row only the one of the module in view is bright. */
+  @supports (animation-timeline: view()) and (timeline-scope: --rack) {
+    @media (width < 40rem) {
+      .rack-step {
+        opacity: 0.35;
+        animation: rack-step auto linear;
+        animation-timeline: var(--rack-timeline);
+        animation-range: contain;
+      }
+    }
+  }
+
+  /* The logo in the header: when a page opens, a signal runs along its cable and the second
+     jack blinks as it arrives. On the home page the cable first drops into place, and the
+     second jack lights up only when the signal reaches it. While the pointer rests on the logo,
+     the cable bounces and the signal runs again and again; keyboard focus runs it twice. */
+  .logo {
+    --signal: 500ms;
+  }
+
+  .logo-intro {
+    --signal: 1s;
+  }
+
+  .logo-intro .logo-cable {
+    transform-origin: 50% 0;
+    animation: cable-drop 900ms ease-out 250ms backwards;
+  }
+
+  a.logo .logo-pulse-open {
+    animation: logo-pulse 650ms ease-in-out var(--signal);
+  }
+
+  a.logo .logo-blink-open {
+    animation: logo-blink 500ms ease-out calc(var(--signal) + 550ms);
+  }
+
+  .logo-intro .logo-plug-end .logo-core {
+    animation: logo-lit 250ms ease-out calc(var(--signal) + 550ms) backwards;
+  }
+
+  a.logo:is(:hover, :focus-visible) .logo-sway {
+    animation: logo-sway 900ms ease-out;
+  }
+
+  a.logo:focus-visible .logo-pulse-hover {
+    animation: logo-pulse-loop 1.5s ease-in-out 150ms 2;
+  }
+
+  a.logo:focus-visible .logo-blink-hover {
+    animation: logo-blink-loop 1.5s 150ms 2;
+  }
+
+  a.logo:hover .logo-pulse-hover {
+    animation: logo-pulse-loop 1.5s ease-in-out 150ms infinite;
+  }
+
+  a.logo:hover .logo-blink-hover {
+    animation: logo-blink-loop 1.5s 150ms infinite;
+  }
+
+  .line-in {
+    transition: background-size 350ms var(--ease-out-quint);
+  }
+
+  .nav-label::after {
+    transition: scale 350ms var(--ease-out-quint);
+  }
+
+  .note-row::before {
+    transition: opacity 200ms;
+  }
+
+  /* Arrows nudge towards where their link goes. */
+  .arrow {
+    display: inline-block;
+    transition: translate 300ms var(--ease-out-quint);
+  }
+
+  a:hover > .arrow,
+  a:focus-visible > .arrow {
+    translate: var(--nudge, 4px 0);
+  }
+}
+
+/* Markdown of projects, notes and pages, on a light panel. */
+.prose-rack {
+  color: var(--color-panel-body);
+  font-size: 18px;
+  line-height: 1.7;
+
+  & > * + * {
+    margin-top: 1em;
+  }
+
+  & > p:first-child {
+    color: var(--color-panel-fg);
+    font-size: 1.12em;
+    line-height: 1.6;
+  }
+
+  & h2 {
+    margin-top: 2em;
+    color: var(--color-panel-fg);
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 3px;
+      margin-bottom: 12px;
+      background-color: var(--module-color, var(--color-accent));
+    }
+  }
+
+  & h3 {
+    margin-top: 1.6em;
+    color: var(--color-panel-fg);
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  & h2 + *,
+  & h3 + * {
+    margin-top: 0.6em;
+  }
+
+  & a {
+    color: var(--color-panel-fg);
+    text-decoration: underline;
+    text-decoration-color: var(--module-color, var(--color-accent));
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  & a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  & strong {
+    color: var(--color-panel-fg);
+    font-weight: 600;
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.25em;
+  }
+
+  & ul {
+    list-style: square;
+  }
+
+  & ol {
+    list-style: decimal;
+  }
+
+  & li + li {
+    margin-top: 0.4em;
+  }
+
+  & li::marker {
+    color: var(--module-color, var(--color-accent));
+  }
+
+  & ol > li::marker {
+    color: var(--color-panel-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  & code {
+    padding: 0.1em 0.35em;
+    border-radius: 2px;
+    background-color: var(--color-panel-code);
+    color: var(--color-panel-fg);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+  }
+
+  & pre {
+    overflow-x: auto;
+    padding: 16px 18px;
+    border-radius: 3px;
+    background-color: var(--color-cabinet);
+    color: var(--color-fg);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  & pre code {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+  }
+
+  & blockquote {
+    padding-left: 1em;
+    border-left: 4px solid var(--module-color, var(--color-accent));
+    color: var(--color-panel-muted);
+    font-style: italic;
+  }
+
+  & hr {
+    height: 1px;
+    margin-block: 2em;
+    border: 0;
+    background-color: var(--color-panel-line);
+  }
+}

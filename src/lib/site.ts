@@ -1,0 +1,26 @@
+export interface SiteConfig {
+  /** Name in titles, the header and structured data. */
+  name: string;
+  /** Origin of the production site, without a trailing slash. */
+  url: string;
+  /**
+   * Author's name on the about card and in structured data. While it is empty, the site speaks
+   * as okej.app and names no one.
+   */
+  authorName: string;
+  /** Contact address shown on the site. */
+  email: string;
+  /** GitHub profile URL. While it is empty, the site shows no GitHub link. */
+  github: string;
+  /** First year of the copyright line. */
+  since: number;
+}
+
+export const site: SiteConfig = {
+  name: 'okej.app',
+  url: 'https://okej.app',
+  authorName: '',
+  email: 'support@okej.app',
+  github: '',
+  since: 2026,
+};

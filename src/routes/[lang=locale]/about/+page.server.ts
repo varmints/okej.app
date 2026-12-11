@@ -1,0 +1,25 @@
+import { alternates, href } from '#lib/i18n/routes';
+import { breadcrumbJsonLd, homeCrumb, type Crumb, type PageMeta } from '#lib/seo';
+import { getPage } from '#lib/server/content';
+import { pageImage } from '#lib/server/og/cards';
+import type { PageServerLoad } from './$types';
+
+export const load: PageServerLoad = ({ params }) => {
+  const locale = params.lang;
+  const page = getPage(locale, 'about');
+  const path = href(locale, 'about');
+  const crumbs: Crumb[] = [homeCrumb(locale), { name: page.title, path }];
+  return {
+    page,
+    crumbs,
+    meta: {
+      locale,
+      title: page.title,
+      description: page.description,
+      path,
+      alternates: alternates('about'),
+      jsonLd: [breadcrumbJsonLd(crumbs)],
+      image: pageImage(path),
+    } satisfies PageMeta,
+  };
+};

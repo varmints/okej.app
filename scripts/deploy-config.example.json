@@ -1,0 +1,6 @@
+{
+  "sshTarget": "login@s1.small.pl",
+  "domain": "okej.app",
+  "remoteDirectory": "domains/okej.app/public_nodejs",
+  "publicUrl": "https://okej.app"
+}

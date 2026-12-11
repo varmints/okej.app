@@ -1,0 +1,151 @@
+import { localeInfo, type Locale } from './i18n/locales';
+import { href, type Alternates } from './i18n/routes';
+import { site } from './site';
+
+/** A JSON-LD object (https://schema.org). */
+export type JsonLd = Record<string, unknown>;
+
+/** A page's link preview image: its public path and a description of what it shows. */
+export interface OgImage {
+  path: string;
+  alt: string;
+}
+
+/** Size of the link preview images, as Open Graph recommends it. */
+export const ogImageSize = { width: 1200, height: 630 } as const;
+
+/** What a page tells search engines and link previews; Seo.svelte renders it. */
+export interface PageMeta {
+  locale: Locale;
+  /** Page title; the document title adds " · okej.app". */
+  title: string;
+  /** Document title used as it is, for the home pages. */
+  fullTitle?: string;
+  description: string;
+  /** Public path of the page, for the canonical URL. */
+  path: string;
+  /** Public paths of the page's language versions, for hreflang. */
+  alternates: Alternates;
+  type?: 'website' | 'article';
+  /** YYYY-MM-DD */
+  published?: string;
+  /** YYYY-MM-DD */
+  modified?: string;
+  jsonLd?: JsonLd[];
+  /** The link preview image; pages without one get a small text preview. */
+  image?: OgImage;
+  noindex?: boolean;
+}
+
+/** One step of a breadcrumb trail. */
+export interface Crumb {
+  name: string;
+  path: string;
+}
+
+/**
+ * @param path
+ * @returns The absolute URL of a path on the production site.
+ */
+export function absoluteUrl(path: string): string {
+  return new URL(path, site.url).href;
+}
+
+/**
+ * @param meta
+ * @returns The text of the page's title element.
+ */
+export function documentTitle(meta: PageMeta): string {
+  return meta.fullTitle ?? `${meta.title} · ${site.name}`;
+}
+
+/**
+ * @param data
+ * @returns JSON that is safe inside a script element.
+ */
+export function serializeJsonLd(data: JsonLd | readonly JsonLd[]): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+/** @returns The person who publishes the site, or okej.app while site.authorName is empty. */
+export function publisher(): JsonLd {
+  return site.authorName
+    ? { '@type': 'Person', name: site.authorName, url: site.url }
+    : { '@type': 'Organization', name: site.name, url: site.url };
+}
+
+/**
+ * @param locale
+ * @param description
+ * @returns WebSite data for a home page; it gives search results the site's name.
+ */
+export function websiteJsonLd(locale: Locale, description: string): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: `${site.url}/`,
+    inLanguage: localeInfo[locale].tag,
+    description,
+    publisher: publisher(),
+  };
+}
+
+/**
+ * @param crumbs The trail from the home page to the current page.
+ * @returns BreadcrumbList data.
+ */
+export function breadcrumbJsonLd(crumbs: readonly Crumb[]): JsonLd {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: absoluteUrl(crumb.path),
+    })),
+  };
+}
+
+export interface ArticleFacts {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  published: string;
+  modified?: string;
+  /** Public path of the note's link preview image. */
+  image?: string;
+}
+
+/**
+ * @param article
+ * @returns BlogPosting data for a note.
+ */
+export function articleJsonLd(article: ArticleFacts): JsonLd {
+  const url = absoluteUrl(article.path);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: article.title,
+    description: article.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: localeInfo[article.locale].tag,
+    datePublished: article.published,
+    dateModified: article.modified ?? article.published,
+    ...(article.image ? { image: absoluteUrl(article.image) } : {}),
+    author: publisher(),
+    publisher: publisher(),
+    isPartOf: { '@type': 'WebSite', name: site.name, url: `${site.url}/` },
+  };
+}
+
+/**
+ * @param locale
+ * @returns The first crumb of every trail: the home page of that language.
+ */
+export function homeCrumb(locale: Locale): Crumb {
+  return { name: site.name, path: href(locale) };
+}
