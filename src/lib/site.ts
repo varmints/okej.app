@@ -21,6 +21,6 @@ export const site: SiteConfig = {
   url: 'https://okej.app',
   authorName: '',
   email: 'support@okej.app',
-  github: '',
+  github: 'https://github.com/varmints',
   since: 2026,
 };
