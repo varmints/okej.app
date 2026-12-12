@@ -45,6 +45,23 @@ const pl = {
     scope: 'Oscyloskop z przebiegiem piłokształtnym',
     scopeSource: 'Kosmische · OSC 1',
     scopeWave: 'Saw',
+    /**
+     * The oscilloscope as a toy (src/lib/client/scope-toy.js). Words are written by its beam, in
+     * capitals, and may use only the letters it can draw (a test checks them).
+     */
+    scopeToy: {
+      button: 'Oscyloskop: kliknij, żeby zmienić sygnał',
+      words: ['CZEŚĆ', 'OKEJ', 'HEJ!'],
+      ecg: 'EKG',
+      cosmos: 'Kosmos',
+      intervals: {
+        octave: 'oktawa',
+        fifth: 'kwinta',
+        fourth: 'kwarta',
+        third: 'tercja',
+        sixth: 'seksta',
+      },
+    },
     rackProjects: 'Rack 01 · Projekty',
     rackStudio: 'Rack 02 · Studio',
     studioContents: 'Notatki · o mnie · kontakt',

@@ -560,6 +560,16 @@
   }
 }
 
+/* The screen of the home page's oscilloscope, once its script has made it a toy
+   (src/lib/client/scope-toy.js): a click shows something else. Quick taps must not zoom the page
+   or select the labels. */
+.scope-toy {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Big outlined numerals beside a page title. */
 .outline-numeral {
   color: transparent;

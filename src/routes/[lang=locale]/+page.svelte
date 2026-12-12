@@ -87,6 +87,7 @@
       label={m.home.scope}
       source={m.home.scopeSource}
       reading={m.home.scopeWave}
+      toy={m.home.scopeToy}
     />
   </div>
 </section>

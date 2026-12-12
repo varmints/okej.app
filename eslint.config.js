@@ -65,7 +65,10 @@ export default defineConfig(
   {
     // JavaScript files have no other source of types than JSDoc.
     files: ['**/*.js'],
-    rules: { 'jsdoc/check-tag-names': ['warn', { typed: false }] },
+    rules: {
+      'jsdoc/check-tag-names': ['warn', { typed: false }],
+      'jsdoc/no-types': 'off',
+    },
   },
   {
     // Passenger loads app.js with require(): the source is CommonJS and outside the TS project, and

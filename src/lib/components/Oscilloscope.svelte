@@ -1,4 +1,6 @@
 <script lang="ts">
+  import scopeToyScript from '#lib/client/scope-toy.js?url';
+  import type { Messages } from '#lib/i18n/messages';
   import Led from './rack/Led.svelte';
   import PanelScrews from './rack/PanelScrews.svelte';
 
@@ -9,9 +11,14 @@
     label: string;
     source: string;
     reading: string;
+    /**
+     * Texts of the toy the screen becomes when its script runs (src/lib/client/scope-toy.js):
+     * a click shows something else. Without them the screen is only a picture.
+     */
+    toy?: Messages['home']['scopeToy'];
   }
 
-  let { signal, label, source, reading }: Props = $props();
+  let { signal, label, source, reading, toy }: Props = $props();
 
   /** The saw runs one period (80) past the screen, so that the scrolling trace loops seamlessly. */
   const traces = {
@@ -32,7 +39,16 @@
   const sweepId = $derived(`scope-sweep-${signal}`);
 </script>
 
-<figure class="scope m-0 min-w-0 panel px-3.5 pb-3.5">
+<svelte:head>
+  {#if toy}
+    <script type="module" src={scopeToyScript}></script>
+  {/if}
+</svelte:head>
+
+<figure
+  class="scope m-0 min-w-0 panel px-3.5 pb-3.5"
+  data-scope-toy={toy ? JSON.stringify(toy) : undefined}
+>
   <PanelScrews label="OSC" />
   <svg
     viewBox="0 0 480 260"
@@ -73,10 +89,10 @@
     </g>
     <rect class="scope-sweep" x="-160" width="140" height="260" fill="url(#{sweepId})" />
     <g class="fill-trace font-mono" font-size="12" opacity="0.75">
-      <text x="12" y="22">CH1</text>
-      <text x="468" y="22" text-anchor="end">1 ms/div</text>
-      <text x="12" y="248">1 V/div</text>
-      <text x="468" y="248" text-anchor="end">{frequencies[signal]}</text>
+      <text x="12" y="22" data-slot="ch">CH1</text>
+      <text x="468" y="22" text-anchor="end" data-slot="time">1 ms/div</text>
+      <text x="12" y="248" data-slot="volt">1 V/div</text>
+      <text x="468" y="248" text-anchor="end" data-slot="freq">{frequencies[signal]}</text>
     </g>
   </svg>
   <figcaption
@@ -85,6 +101,6 @@
     <span class="flex items-center gap-2">
       <Led size="sm" color="#2fbf71" lit={signal === 'saw'} />{source}
     </span>
-    <span class="readout text-[12px] font-normal">{reading}</span>
+    <span class="readout text-[12px] font-normal" data-slot="wave">{reading}</span>
   </figcaption>
 </figure>
