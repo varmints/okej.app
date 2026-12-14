@@ -11,7 +11,7 @@ RAW Automation to wtyczka do Lightroom Classic i zestaw skryptów w Pythonie do 
 ## Sesja krok po kroku
 
 1. Skrypt zakłada sesję: robi jednorazowe kopie plików RAW i zapisuje bazową recepturę.
-2. Każda próba wraca do stanu bazowego i nakłada recepturę oraz nowe korekty, na przykład ekspozycję, cienie albo temperaturę barwową. Podglądy ocenia agent, który skryptem wysyła kolejne parametry, a wtyczka sprawdza, czy Lightroom je przyjął.
+2. Każda próba wraca do stanu bazowego i nakłada recepturę oraz nowe korekty, na przykład ekspozycję, cienie albo temperaturę barwową. Po obejrzeniu podglądów kolejne parametry wysyła się skryptem, a wtyczka sprawdza, czy Lightroom je przyjął.
 3. Po wyborze wariantu skrypt zamawia render w pełnej rozdzielczości.
 
 Każdy render trafia do osobnego katalogu i nie nadpisuje wcześniejszych wyników. Kolejkę wykonuje po kolei jeden worker.

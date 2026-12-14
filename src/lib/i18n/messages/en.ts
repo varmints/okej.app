@@ -3,9 +3,9 @@ import type { Messages } from './pl';
 /** English texts of the interface. */
 const en: Messages = {
   site: {
-    homeTitle: 'okej.app · projects I build with AI agents',
+    homeTitle: 'okej.app · projects I build and keep improving',
     description:
-      'Projects I build with AI agents: the Endlessly and BeFox&Sleep browser extensions, the Kosmische synthesizer and Lightroom automation.',
+      'Projects I build and keep improving: the Endlessly and BeFox&Sleep browser extensions, the Kosmische synthesizer and Lightroom automation.',
     skipLink: 'Skip to content',
   },
   nav: {
@@ -19,7 +19,8 @@ const en: Messages = {
     label: 'Language',
   },
   footer: {
-    tagline: 'Projects I build with AI agents: small tools and instruments.',
+    tagline:
+      'Small tools and instruments I build and keep improving: browser extensions, a synthesizer and photo automation. Each project has a module of its own here.',
     projects: 'Projects',
     site: 'Site',
     language: 'Language',
@@ -32,8 +33,9 @@ const en: Messages = {
   },
   home: {
     kicker: 'Studio · tools and instruments',
-    title: 'Projects I build with AI agents',
-    lede: 'Browser extensions, a synthesizer and a photo automation tool. Each project is its own module: it does one thing and has a page of its own.',
+    title: 'Projects I build and keep improving',
+    lede: 'Browser extensions, a synthesizer and a photo automation tool. Each project is a module in the rack: it does one thing and has a page of its own, and the notes show how it works inside.',
+    card: 'Browser extensions, a synthesizer and a photo automation tool. Each project is its own module: it does one thing and has a page of its own.',
     seeRack: 'See the rack',
     seeNotes: 'Notes',
     scope: 'Oscilloscope showing a sawtooth wave',
@@ -57,8 +59,7 @@ const en: Messages = {
     studioContents: 'Notes · about · contact',
     allNotes: 'All notes',
     aboutText:
-      'I build small tools and instruments in Svelte, C++ and Python, working with AI agents.',
-    aiAgents: 'AI agents',
+      'I build small tools and instruments: browser extensions in Svelte, a synthesizer in C++ and Flutter, and photo automation in Python. Each project does one thing, and it goes through tests before it reaches anyone.',
     aboutMore: 'More about me',
   },
   modules: { one: 'module', other: 'modules' },
@@ -71,9 +72,10 @@ const en: Messages = {
   projects: {
     kicker: 'Rack 01',
     title: 'Projects',
+    card: 'Each project is a module in the rack: it does one thing, runs on the platforms listed and has a page of its own.',
     description:
-      'Browser extensions, a synthesizer and Lightroom automation built with AI agents. Each project has a description, its platforms and notes.',
-    lede: 'Each project is a module in the rack: it does one thing, runs on the platforms listed and has a page of its own.',
+      'Browser extensions, a synthesizer and Lightroom automation that I build and keep improving. Each project has a description, its platforms and notes.',
+    lede: 'Each project is a module in the rack: it does one thing, runs on the platforms listed and has a page of its own with a description, the technology it uses and notes on the solutions in its code.',
   },
   project: {
     platforms: 'Platforms',
@@ -91,9 +93,10 @@ const en: Messages = {
   notes: {
     kicker: 'Rack 02 · Studio',
     title: 'Notes',
+    card: 'Short pieces about the solutions inside the projects: what the code does, why and what the tests showed.',
     description:
       'Notes on how the okej.app projects work: what the code does, why it does it that way and what the tests showed.',
-    lede: 'Short pieces about the solutions inside the projects: what the code does, why and what the tests showed.',
+    lede: 'Short pieces about the solutions inside the projects: what the code does, why it does it that way and what the tests showed. Each note covers one problem, and new ones also go to the RSS feed.',
     empty: 'No notes yet.',
     number: 'No.',
     note: 'Note',
@@ -107,7 +110,7 @@ const en: Messages = {
   contact: {
     id: 'contact',
     title: 'Contact',
-    text: 'Questions, bug reports and ideas are welcome by e-mail.',
+    text: 'Questions, bug reports and ideas for new features are welcome by e-mail. For a bug, please include the project, its version and your browser or system.',
     email: 'E-mail',
     github: 'GitHub',
     feed: 'RSS',
@@ -123,7 +126,8 @@ const en: Messages = {
     home: 'Home page',
   },
   gateway: {
-    tagline: 'Projects built with AI agents',
+    tagline:
+      'Tools and instruments I build: browser extensions, a synthesizer and photo automation.',
     choose: 'Choose a language',
   },
 };

@@ -11,7 +11,7 @@ RAW Automation is a Lightroom Classic plugin and a set of Python scripts for bat
 ## A session, step by step
 
 1. A script opens a session: it makes one-time copies of the RAW files and saves the base recipe.
-2. Each trial returns to the base state and applies the recipe plus new adjustments, such as exposure, shadows or color temperature. An agent reviews the previews and sends the next parameters with a script, and the plugin checks that Lightroom accepted them.
+2. Each trial returns to the base state and applies the recipe plus new adjustments, such as exposure, shadows or color temperature. After a look at the previews, a script sends the next parameters, and the plugin checks that Lightroom accepted them.
 3. Once a variant is chosen, the script orders a full-resolution render.
 
 Every render goes to a folder of its own and keeps earlier results. One worker runs the queue, one job at a time.

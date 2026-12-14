@@ -14,7 +14,7 @@ Once per session, a plugin command in Lightroom starts the renderer. From then o
 
 ## Trial after trial, no clicks
 
-A session starts with one-time copies of the RAW files and a saved base recipe. Every trial returns to the base state and applies the recipe plus the adjustments passed in, such as `Exposure2012`, `Shadows2012` or `Temperature`. Parameters left out of a trial don’t inherit values from the previous one. An agent reviews the previews and sends the next settings with a script, so the Lightroom interface isn’t needed for each iteration. The full render comes only after a variant is chosen.
+A session starts with one-time copies of the RAW files and a saved base recipe. Every trial returns to the base state and applies the recipe plus the adjustments passed in, such as `Exposure2012`, `Shadows2012` or `Temperature`. Parameters left out of a trial don’t inherit values from the previous one. After a look at the previews, a script sends the next settings, so the Lightroom interface isn’t needed for each iteration. The full render comes only after a variant is chosen.
 
 ## A bridge through a Lua file
 

@@ -14,7 +14,7 @@ Raz na sesję uruchamia się w Lightroomie polecenie wtyczki, które startuje re
 
 ## Próba za próbą, bez klikania
 
-Sesja zaczyna się od jednorazowych kopii plików RAW i zapisu bazowej receptury. Każda kolejna próba wraca do stanu bazowego i nakłada recepturę oraz przekazane korekty, na przykład `Exposure2012`, `Shadows2012` albo `Temperature`. Parametry pominięte w próbie nie dziedziczą wartości z poprzedniej. Podglądy ocenia agent, który skryptem wysyła następne ustawienia, więc interfejs Lightrooma nie jest potrzebny przy każdej iteracji. Pełny render zamawia się dopiero po wyborze wariantu.
+Sesja zaczyna się od jednorazowych kopii plików RAW i zapisu bazowej receptury. Każda kolejna próba wraca do stanu bazowego i nakłada recepturę oraz przekazane korekty, na przykład `Exposure2012`, `Shadows2012` albo `Temperature`. Parametry pominięte w próbie nie dziedziczą wartości z poprzedniej. Po obejrzeniu podglądów następne ustawienia wysyła się skryptem, więc interfejs Lightrooma nie jest potrzebny przy każdej iteracji. Pełny render zamawia się dopiero po wyborze wariantu.
 
 ## Most przez plik Lua
 

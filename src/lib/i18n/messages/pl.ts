@@ -9,9 +9,9 @@ const plural = (forms: PluralForms): PluralForms => forms;
 /** Polish texts of the interface. They also define the shape every language follows. */
 const pl = {
   site: {
-    homeTitle: 'okej.app · projekty, które buduję z agentami AI',
+    homeTitle: 'okej.app · projekty, które buduję i rozwijam',
     description:
-      'Projekty, które buduję z agentami AI: rozszerzenia przeglądarki Endlessly i BeFox&Sleep, syntezator Kosmische i automatyzacja Lightrooma.',
+      'Projekty, które buduję i rozwijam: rozszerzenia przeglądarki Endlessly i BeFox&Sleep, syntezator Kosmische i automatyzacja Lightrooma.',
     skipLink: 'Przejdź do treści',
   },
   nav: {
@@ -25,7 +25,8 @@ const pl = {
     label: 'Wybór języka',
   },
   footer: {
-    tagline: 'Projekty, które buduję z agentami AI: małe narzędzia i instrumenty.',
+    tagline:
+      'Małe narzędzia i instrumenty, które buduję i rozwijam: rozszerzenia przeglądarki, syntezator i automatyzacja zdjęć. Każdy projekt ma tu własny moduł.',
     projects: 'Projekty',
     site: 'Strona',
     language: 'Język',
@@ -38,8 +39,10 @@ const pl = {
   },
   home: {
     kicker: 'Studio · narzędzia i instrumenty',
-    title: 'Projekty, które buduję z agentami AI',
-    lede: 'Rozszerzenia przeglądarki, syntezator i automat do zdjęć. Każdy projekt to osobny moduł: robi jedną rzecz i ma własną stronę z opisem.',
+    title: 'Projekty, które buduję i rozwijam',
+    lede: 'Rozszerzenia przeglądarki, syntezator i automat do zdjęć. Każdy projekt to osobny moduł w racku: robi jedną rzecz i ma własną stronę z opisem, a notatki pokazują, jak działa od środka.',
+    /** The text of the page's link preview image (og:image), which has room for two lines. */
+    card: 'Rozszerzenia przeglądarki, syntezator i automat do zdjęć. Każdy projekt to osobny moduł: robi jedną rzecz i ma własną stronę z opisem.',
     seeRack: 'Zobacz rack',
     seeNotes: 'Notatki',
     scope: 'Oscyloskop z przebiegiem piłokształtnym',
@@ -67,8 +70,7 @@ const pl = {
     studioContents: 'Notatki · o mnie · kontakt',
     allNotes: 'Wszystkie notatki',
     aboutText:
-      'Buduję małe narzędzia i instrumenty w Svelte, C++ i Pythonie, pracując z agentami AI.',
-    aiAgents: 'Agenci AI',
+      'Buduję małe narzędzia i instrumenty: rozszerzenia przeglądarki w Svelte, syntezator w C++ i Flutterze oraz automatyzację zdjęć w Pythonie. Każdy projekt robi jedną rzecz, a zanim trafi do ludzi, przechodzi testy.',
     aboutMore: 'Więcej o mnie',
   },
   modules: plural({ one: 'moduł', few: 'moduły', many: 'modułów', other: 'modułu' }),
@@ -81,9 +83,11 @@ const pl = {
   projects: {
     kicker: 'Rack 01',
     title: 'Projekty',
+    /** The text of the page's link preview image (og:image), which has room for two lines. */
+    card: 'Każdy projekt to osobny moduł w racku: robi jedną rzecz, działa na wymienionych platformach i ma własną stronę.',
     description:
-      'Rozszerzenia przeglądarki, syntezator i automatyzacja Lightrooma, które buduję z agentami AI. Każdy projekt ma opis, listę platform i notatki.',
-    lede: 'Każdy projekt to osobny moduł w racku: robi jedną rzecz, działa na wymienionych platformach i ma własną stronę.',
+      'Rozszerzenia przeglądarki, syntezator i automatyzacja Lightrooma, które buduję i rozwijam. Każdy projekt ma opis, listę platform i notatki.',
+    lede: 'Każdy projekt to osobny moduł w racku: robi jedną rzecz, działa na wymienionych platformach i ma własną stronę z opisem, użytymi technologiami i notatkami o rozwiązaniach w kodzie.',
   },
   project: {
     platforms: 'Platformy',
@@ -102,9 +106,11 @@ const pl = {
   notes: {
     kicker: 'Rack 02 · Studio',
     title: 'Notatki',
+    /** The text of the page's link preview image (og:image), which has room for two lines. */
+    card: 'Krótkie teksty o rozwiązaniach z projektów: co robi kod, dlaczego tak i co wyszło w testach.',
     description:
       'Notatki o tym, jak działają projekty z okej.app: co robi kod, dlaczego tak i co wyszło w testach.',
-    lede: 'Krótkie teksty o rozwiązaniach z projektów: co robi kod, dlaczego tak i co wyszło w testach.',
+    lede: 'Krótkie teksty o rozwiązaniach z projektów: co robi kod, dlaczego właśnie tak i co wyszło w testach. Każda notatka opisuje jeden problem, a nowe trafiają też do kanału RSS.',
     empty: 'Nie ma jeszcze notatek.',
     number: 'Nr',
     note: 'Notatka',
@@ -118,7 +124,7 @@ const pl = {
   contact: {
     id: 'kontakt',
     title: 'Kontakt',
-    text: 'Pytania, zgłoszenia błędów i pomysły przyjmuję mailem.',
+    text: 'Pytania, zgłoszenia błędów i pomysły na nowe funkcje przyjmuję mailem. Przy błędzie podaj nazwę projektu, jego wersję oraz przeglądarkę albo system.',
     email: 'E-mail',
     github: 'GitHub',
     feed: 'RSS',
@@ -134,7 +140,8 @@ const pl = {
     home: 'Strona główna',
   },
   gateway: {
-    tagline: 'Projekty budowane z agentami AI',
+    tagline:
+      'Narzędzia i instrumenty, które buduję: rozszerzenia przeglądarki, syntezator i automatyzacja zdjęć.',
     choose: 'Wybierz język',
   },
 };

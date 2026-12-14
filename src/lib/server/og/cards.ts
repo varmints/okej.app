@@ -57,7 +57,7 @@ function pageCard(locale: Locale, section: Section | undefined): CardContent | u
       return {
         kicker: m.home.kicker,
         title: m.home.title,
-        text: m.home.lede,
+        text: m.home.card,
         stripe: moduleColors,
         tags: moduleTags,
       };
@@ -65,12 +65,12 @@ function pageCard(locale: Locale, section: Section | undefined): CardContent | u
       return {
         kicker: m.projects.kicker,
         title: m.projects.title,
-        text: m.projects.lede,
+        text: m.projects.card,
         stripe: moduleColors,
         tags: moduleTags,
       };
     case 'notes':
-      return { kicker: m.notes.kicker, title: m.notes.title, text: m.notes.lede, tags: [] };
+      return { kicker: m.notes.kicker, title: m.notes.title, text: m.notes.card, tags: [] };
     case 'about': {
       const page = getPage(locale, 'about');
       return { kicker: m.home.rackStudio, title: page.title, text: page.description, tags: [] };

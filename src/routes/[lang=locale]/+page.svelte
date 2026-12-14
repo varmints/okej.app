@@ -35,7 +35,7 @@
     site.authorName ? `${site.authorName}. ${m.home.aboutText}` : m.home.aboutText
   );
   /** What the studio works with, as the about text names it. */
-  const tools = $derived(['Svelte', 'C++', 'Python', m.home.aiAgents]);
+  const tools = ['Svelte', 'C++', 'Flutter', 'Python'];
   const status = $derived([
     countLabel(locale, data.projects.length, m.modules),
     countLabel(locale, data.noteCount, m.noteCount),
