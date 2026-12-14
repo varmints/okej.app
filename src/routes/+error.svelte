@@ -39,7 +39,7 @@
       >
         {title}
       </h1>
-      <p class="rise mt-5 max-w-[560px] text-[19px] leading-[1.55] text-lede" style:--i="2">
+      <p class="rise mt-5 max-w-[560px] text-[20px] leading-[1.55] text-lede" style:--i="2">
         {text}
       </p>
       <div class="rise mt-7 flex flex-wrap gap-2.5 sm:gap-3" style:--i="3">

@@ -49,7 +49,7 @@
   const sidePanel = 'flex min-w-0 flex-col panel px-3.5 sm:px-[22px]';
   const sideTitle = 'caps text-[24px] leading-none font-bold tracking-[0.04em] sm:text-[28px]';
   const sideLink =
-    'caps inline-flex min-h-11 items-center gap-2 text-[14px] font-bold tracking-[0.1em] sm:text-[15px] sm:tracking-[0.12em]';
+    'caps inline-flex min-h-11 items-center gap-2 text-[15px] font-bold tracking-[0.08em] sm:tracking-[0.12em]';
 </script>
 
 <section

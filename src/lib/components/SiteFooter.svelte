@@ -32,14 +32,15 @@
     { label: m.footer.sitemap, url: '/sitemap.xml' },
   ]);
   const headingClass = 'readout text-[13px] text-fg-muted';
-  const listClass = 'mt-3 caps text-[17px] font-semibold tracking-[0.1em] text-lede';
+  const listClass = 'mt-3 caps text-base font-semibold tracking-[0.1em] text-lede';
   const linkClass = 'inline-flex min-h-10 items-center gap-2.5 hover:text-fg';
 </script>
 
-<!-- On phones projects and site links stand side by side, and the two languages share a row. -->
+<!-- On phones projects and site links stand side by side, the projects as wide as their longest
+     name, and the two languages share a row. -->
 <footer class="reveal mt-16 border-t border-line pt-10">
   <div
-    class="grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]"
+    class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-9 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]"
   >
     <div class="col-span-2 sm:col-span-1">
       <Logo class="text-[26px]" />

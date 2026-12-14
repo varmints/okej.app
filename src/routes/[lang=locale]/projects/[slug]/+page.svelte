@@ -18,7 +18,7 @@
   const locale = $derived(data.locale);
   const project = $derived(data.project);
   const m = $derived(t(locale));
-  const asideTitle = 'caps text-[22px] leading-none font-bold tracking-[0.06em]';
+  const asideTitle = 'caps text-[20px] leading-none font-bold tracking-[0.06em]';
   /** The module's place in the rack, and the platforms it runs on. */
   const cheeks = $derived([
     `${site.name} · ${moduleCode(project.id)}`,
@@ -40,7 +40,7 @@
           >
             {project.name}
           </h1>
-          <p class="mt-2 caps text-sm font-semibold tracking-[0.12em] text-panel-muted">
+          <p class="mt-2 caps text-[15px] font-semibold tracking-[0.12em] text-panel-muted">
             {project.category}
           </p>
         </div>
@@ -104,7 +104,7 @@
             {/each}
           </ul>
           <h2 class={[asideTitle, 'mt-7']}>{m.project.stack}</h2>
-          <ul class="mt-3 flex flex-wrap gap-1.5 readout text-[11.5px]">
+          <ul class="mt-3 flex flex-wrap gap-1.5 readout text-[12px]">
             {#each project.stack as item (item)}
               <li class="rounded-[2px] border border-panel-line bg-panel-code/60 px-2 py-1">
                 {item}

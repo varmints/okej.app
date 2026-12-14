@@ -28,7 +28,7 @@
   {#if detailed}
     <div
       aria-hidden="true"
-      class="note-grid mt-1 border-b-2 border-panel-fg pb-2 readout text-[10.5px] text-panel-muted"
+      class="note-grid mt-1 border-b-2 border-panel-fg pb-2 readout text-[11px] text-panel-muted"
     >
       <span>{m.notes.number}</span><span></span><span>{m.notes.note}</span>
       <span class="hidden @md:block">{m.notes.date}</span>
@@ -50,7 +50,7 @@
           </span>
           <Led color={projectColor(note.project)} size="sm" class="mt-[7.5px] [grid-area:led]" />
           <span class="min-w-0 [grid-area:title]">
-            <span class="block text-[17px] leading-[23px] font-medium">
+            <span class="block text-[18px] leading-[24px] font-medium">
               <span class="line-in">{note.title}</span>
             </span>
             {#if detailed}

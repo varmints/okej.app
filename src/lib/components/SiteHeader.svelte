@@ -50,7 +50,7 @@
               <span class="nav-key-face inline-flex items-baseline gap-1.5">
                 <span aria-hidden="true" class="inline-flex items-center gap-1.5">
                   <span class="sm:hidden"><Led size="sm" lit={item.current !== undefined} /></span>
-                  <span class="readout text-[10.5px] font-normal text-fg-muted">
+                  <span class="readout text-[11px] font-normal text-fg-muted">
                     {twoDigits(index + 1)}
                   </span>
                 </span>

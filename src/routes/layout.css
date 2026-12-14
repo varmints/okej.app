@@ -118,7 +118,7 @@
   padding-inline: 24px;
   border-radius: 3px;
   font-family: var(--font-display);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -408,7 +408,7 @@
   padding-block: 22px;
   color: var(--color-fg-muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -718,7 +718,7 @@ a[aria-current] > * > .nav-label::after {
     border-radius: 5px;
     background-color: var(--color-cabinet);
     box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.6);
-    font-size: 14px;
+    font-size: 15px;
     letter-spacing: 0.07em;
   }
 
@@ -817,7 +817,7 @@ a[aria-current] > * > .nav-label::after {
     gap: 18px;
     color: var(--color-fg-muted);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.06em;
   }
 
@@ -1218,11 +1218,16 @@ a[aria-current] > * > .nav-label::after {
   }
 }
 
-/* Markdown of projects, notes and pages, on a light panel. */
+/* Markdown of projects, notes and pages, on a light panel. On phones the text is a step smaller,
+   so that a line still holds some 35 characters. */
 .prose-rack {
   color: var(--color-panel-body);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.7;
+
+  @media (width >= 40rem) {
+    font-size: 18px;
+  }
 
   & > * + * {
     margin-top: 1em;
@@ -1230,19 +1235,24 @@ a[aria-current] > * > .nav-label::after {
 
   & > p:first-child {
     color: var(--color-panel-fg);
-    font-size: 1.12em;
+    font-size: 18px;
     line-height: 1.6;
+
+    @media (width >= 40rem) {
+      font-size: 20px;
+    }
   }
 
   & h2 {
     margin-top: 2em;
     color: var(--color-panel-fg);
     font-family: var(--font-display);
-    font-size: 26px;
+    font-size: 24px;
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    text-wrap: balance;
 
     &::before {
       content: '';
@@ -1263,6 +1273,7 @@ a[aria-current] > * > .nav-label::after {
     line-height: 1.15;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    text-wrap: balance;
   }
 
   & h2 + *,
@@ -1329,7 +1340,7 @@ a[aria-current] > * > .nav-label::after {
     border-radius: 3px;
     background-color: var(--color-cabinet);
     color: var(--color-fg);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.6;
   }
 

@@ -63,7 +63,7 @@
   </div>
   <p class="mt-4 text-base leading-normal text-panel-body">{project.summary}</p>
   <dl
-    class="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t border-dashed border-panel-line pt-3 font-mono text-[11.5px] leading-[1.45]"
+    class="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1.5 border-t border-dashed border-panel-line pt-3 font-mono text-[12px] leading-[1.45]"
   >
     {#each specs as spec (spec.label)}
       <dt class="tracking-[0.06em] text-panel-muted uppercase">{spec.label}</dt>

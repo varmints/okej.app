@@ -24,7 +24,7 @@
 <main class="mx-auto flex min-h-dvh max-w-[560px] flex-col justify-center px-5 py-16">
   <Logo tag="h1" class="text-[26px]" />
   {#each locales as locale (locale)}
-    <p lang={locale} class="mt-3 text-[19px] leading-[1.55] text-lede">
+    <p lang={locale} class="mt-3 text-[20px] leading-[1.55] text-lede">
       {t(locale).gateway.tagline}
     </p>
   {/each}
