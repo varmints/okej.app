@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ContactEmail from '#lib/components/ContactEmail.svelte';
   import ContactJacks from '#lib/components/ContactJacks.svelte';
   import KickerTitle from '#lib/components/KickerTitle.svelte';
   import ModuleGrid from '#lib/components/ModuleGrid.svelte';
@@ -173,11 +174,7 @@
         <div
           class="mt-auto flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pt-4 max-sm:contents"
         >
-          <p
-            class="font-mono text-[14px] max-sm:mt-4 max-sm:rounded-[3px] max-sm:bg-scope max-sm:px-2 max-sm:py-2.5 max-sm:text-[12px] max-sm:text-trace max-sm:shadow-[inset_0_0_0_1px_rgb(0_0_0/0.6)]"
-          >
-            <a href="mailto:{site.email}" class="line-in">{site.email}</a>
-          </p>
+          <ContactEmail class="max-sm:mt-4" />
           <ContactJacks {locale} stacked class="max-sm:mt-auto max-sm:pt-4" />
         </div>
       </article>

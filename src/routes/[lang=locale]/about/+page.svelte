@@ -1,5 +1,6 @@
 <script lang="ts">
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import ContactEmail from '#lib/components/ContactEmail.svelte';
   import ContactJacks from '#lib/components/ContactJacks.svelte';
   import NotesList from '#lib/components/NotesList.svelte';
   import PageIntro from '#lib/components/PageIntro.svelte';
@@ -50,9 +51,7 @@
         </h2>
         <div aria-hidden="true" class="stripe mt-3 h-1 bg-rail"></div>
         <p class="mt-4 text-base leading-[1.55] text-panel-body">{m.contact.text}</p>
-        <p class="mt-3 font-mono text-[14px]">
-          <a href="mailto:{site.email}" class="underline underline-offset-[0.2em]">{site.email}</a>
-        </p>
+        <ContactEmail class="mt-4" />
         <ContactJacks {locale} class="mt-6" />
       </section>
       <!-- The latest notes, as on the home page: the text beside is long, so the column gets one
