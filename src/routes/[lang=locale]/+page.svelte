@@ -6,6 +6,7 @@
   import Oscilloscope from '#lib/components/Oscilloscope.svelte';
   import RackHeading from '#lib/components/RackHeading.svelte';
   import Led from '#lib/components/rack/Led.svelte';
+  import CassetteSticker from '#lib/components/rack/CassetteSticker.svelte';
   import PanelScrews from '#lib/components/rack/PanelScrews.svelte';
   import RackFrame from '#lib/components/rack/RackFrame.svelte';
   import { moduleRange } from '#lib/content/projects';
@@ -20,6 +21,16 @@
 
   const locale = $derived(data.locale);
   const m = $derived(t(locale));
+  /**
+   * The title breaks after its first word, and a sticker sits right behind that word's end. The
+   * title is kept narrow, so the rest takes two lines on every screen and covers only the sticker's
+   * corner.
+   */
+  const titleBreak = $derived(m.home.title.indexOf(' '));
+  /** The rest of the title; a one-letter word keeps to the word after it, as Polish typesetting wants. */
+  const titleTail = $derived(
+    m.home.title.slice(titleBreak + 1).replace(/(?<=^|\s)(\p{L}) /gu, '$1\u00a0')
+  );
   const aboutText = $derived(
     site.authorName ? `${site.authorName}. ${m.home.aboutText}` : m.home.aboutText
   );
@@ -47,10 +58,12 @@
   <KickerTitle kicker={m.home.kicker} class="min-w-0 flex-[1_1_520px]">
     <h1
       id="hero-title"
-      class="rise caps text-[clamp(48px,6.25vw,80px)] leading-[0.95] font-bold tracking-[0.01em] text-balance"
+      class="rise over-sticker isolate max-w-[7em] caps text-[clamp(48px,6.25vw,80px)] leading-[0.95] font-bold tracking-[0.01em] text-balance"
       style:--i="1"
     >
-      {m.home.title}
+      {m.home.title.slice(0, titleBreak)}<span class="relative inline-block">
+        <CassetteSticker />
+      </span> <span class="block">{titleTail}</span>
     </h1>
     <p class="rise mt-5 max-w-[560px] text-[20px] leading-[1.55] text-lede" style:--i="2">
       {m.home.lede}
