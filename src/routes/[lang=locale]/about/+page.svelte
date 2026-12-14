@@ -8,7 +8,7 @@
   import RackFrame from '#lib/components/rack/RackFrame.svelte';
   import { twoDigits } from '#lib/i18n/format';
   import { t } from '#lib/i18n/messages';
-  import { href } from '#lib/i18n/routes';
+  import { href, navNumber } from '#lib/i18n/routes';
   import { site } from '#lib/site';
   import type { PageProps } from './$types';
 
@@ -23,7 +23,7 @@
   kicker={m.home.rackStudio}
   title={data.page.title}
   lede={data.page.description}
-  mark="02"
+  mark={navNumber('about')}
 />
 <RackFrame screws={false} cheeks={[`${site.name} · Rack 02`, 'N-01 — N-03']} class="rise [--i:3]">
   <div class="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">

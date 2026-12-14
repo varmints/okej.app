@@ -3,7 +3,7 @@
   import { twoDigits } from '#lib/i18n/format';
   import type { Locale } from '#lib/i18n/locales';
   import { t } from '#lib/i18n/messages';
-  import { href, parsePublicPath, type Alternates } from '#lib/i18n/routes';
+  import { href, navSections, parsePublicPath, type Alternates } from '#lib/i18n/routes';
   import LanguageSwitch from './LanguageSwitch.svelte';
   import Logo from './Logo.svelte';
   import Led from './rack/Led.svelte';
@@ -21,7 +21,7 @@
 
   /** A section's link is the current page on its list, and "true" on its entries. */
   const items = $derived([
-    ...(['projects', 'notes', 'about'] as const).map(section => ({
+    ...navSections.map(section => ({
       label: m.nav[section],
       path: href(locale, section),
       current:

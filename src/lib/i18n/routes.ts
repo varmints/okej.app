@@ -1,3 +1,4 @@
+import { twoDigits } from './format';
 import { isLocale, locales, type Locale } from './locales';
 
 /**
@@ -12,6 +13,18 @@ export const sections = {
 } as const satisfies Record<string, Record<Locale, string>>;
 
 export type Section = keyof typeof sections;
+
+/** The sections the main navigation links to, in its order; contact comes after them. */
+export const navSections = ['projects', 'notes', 'about'] as const satisfies readonly Section[];
+
+/**
+ * @param section
+ * @returns The section's number in the main navigation, which its page shows beside the title,
+ *   e.g. "03" for the about page.
+ */
+export function navNumber(section: (typeof navSections)[number]): string {
+  return twoDigits(navSections.indexOf(section) + 1);
+}
 
 /** Sections whose entries have pages of their own: /pl/projekty/<slug>. */
 const collections: ReadonlySet<Section> = new Set<Section>(['projects', 'notes']);

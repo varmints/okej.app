@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { alternates, href, localeFromPath, parsePublicPath, toInternalPath } from './routes';
+import {
+  alternates,
+  href,
+  localeFromPath,
+  navNumber,
+  parsePublicPath,
+  toInternalPath,
+} from './routes';
 
 describe('href', () => {
   it('builds public paths in each language', () => {
@@ -81,5 +88,13 @@ describe('alternates', () => {
 
   it('lists only the languages that have the page', () => {
     expect(alternates('notes', { en: 'english-only' })).toEqual({ en: '/en/notes/english-only' });
+  });
+});
+
+describe('navNumber', () => {
+  it('numbers the sections as the main navigation does', () => {
+    expect(navNumber('projects')).toBe('01');
+    expect(navNumber('notes')).toBe('02');
+    expect(navNumber('about')).toBe('03');
   });
 });

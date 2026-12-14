@@ -5,6 +5,7 @@
   import PanelScrews from '#lib/components/rack/PanelScrews.svelte';
   import RackFrame from '#lib/components/rack/RackFrame.svelte';
   import { t } from '#lib/i18n/messages';
+  import { navNumber } from '#lib/i18n/routes';
   import { site } from '#lib/site';
   import type { PageProps } from './$types';
 
@@ -14,7 +15,12 @@
 </script>
 
 <Breadcrumbs crumbs={data.crumbs} label={m.breadcrumbs.label} />
-<PageIntro kicker={m.notes.kicker} title={m.notes.title} lede={m.notes.lede} mark="02" />
+<PageIntro
+  kicker={m.notes.kicker}
+  title={m.notes.title}
+  lede={m.notes.lede}
+  mark={navNumber('notes')}
+/>
 <RackFrame screws={false} cheeks={[`${site.name} · Rack 02`, 'N-01']} class="rise [--i:3]">
   <div class="panel px-4 pb-3.5 sm:px-[22px]">
     <PanelScrews label="N-01" />
