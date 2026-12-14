@@ -7,6 +7,15 @@
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#1b1b1d" />
     <link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />
+    <script>
+      // A page opened at a #fragment, e.g. "Contact" in the menu, comes in without the view
+      // transition between pages. With it Firefox (162) moves the visual viewport away from the
+      // scroll position: the page shows half a screen lower than it is scrolled, and the part of
+      // the screen beyond what it painted stays blank. This must run before the page first renders.
+      addEventListener('pagereveal', event => {
+        if (event.viewTransition && location.hash) event.viewTransition.skipTransition();
+      });
+    </script>
     %sveltekit.head%
   </head>
   <body>
