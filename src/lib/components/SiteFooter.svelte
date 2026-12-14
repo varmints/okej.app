@@ -31,8 +31,8 @@
     { label: m.footer.feed, url: href(locale, 'feed') },
     { label: m.footer.sitemap, url: '/sitemap.xml' },
   ]);
-  const headingClass = 'readout text-[11px] text-fg-muted';
-  const listClass = 'mt-3 caps text-[15px] font-semibold tracking-[0.1em] text-lede';
+  const headingClass = 'readout text-[13px] text-fg-muted';
+  const listClass = 'mt-3 caps text-[17px] font-semibold tracking-[0.1em] text-lede';
   const linkClass = 'inline-flex min-h-10 items-center gap-2.5 hover:text-fg';
 </script>
 
@@ -42,8 +42,8 @@
     class="grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-[minmax(0,1.6fr)_repeat(3,minmax(0,1fr))]"
   >
     <div class="col-span-2 sm:col-span-1">
-      <Logo class="text-[22px]" />
-      <p class="mt-3 max-w-[320px] text-[15px] leading-[1.55] text-fg-muted">{m.footer.tagline}</p>
+      <Logo class="text-[26px]" />
+      <p class="mt-3 max-w-[340px] text-base leading-[1.55] text-fg-muted">{m.footer.tagline}</p>
     </div>
     <nav aria-labelledby="footer-projects">
       <p id="footer-projects" class={headingClass}>{m.footer.projects}</p>
@@ -89,7 +89,7 @@
     </nav>
   </div>
   <div
-    class="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-4 readout text-[11px] text-fg-muted"
+    class="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-4 readout text-xs text-fg-muted"
   >
     <p>© {years} {site.name}</p>
     <p>{m.footer.built} <time datetime={built}>{built}</time></p>
