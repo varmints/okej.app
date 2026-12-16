@@ -1,9 +1,14 @@
 import { runInNewContext } from 'node:vm';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import source from './palette.js?raw';
 import places from './places.json';
 
 const placesUrl = '/places.json';
+const looks = ['kobalt', 'noc', 'solar', 'siarka'];
+
+afterEach(() => {
+  vi.restoreAllMocks();
+});
 
 /**
  * Run the head script before there is a body or any interactive control.
@@ -11,13 +16,15 @@ const placesUrl = '/places.json';
  * @param zone
  * @param instant
  * @param located Whether Auto has already saved the position of the time zone.
+ * @param blocked Whether the browser refuses to save anything.
  * @returns The attributes that select the initial palette, the saved values and the table requests.
  */
 function run(
   saved: string | null,
   zone = 'Europe/Warsaw',
   instant = '2026-12-16T12:00Z',
-  located = true
+  located = true,
+  blocked = false
 ) {
   const dataset: Record<string, string> = {};
   const table: Record<string, number[] | undefined> = places;
@@ -25,15 +32,23 @@ function run(
   if (saved !== null) storage.set('okej.palette', saved);
   if (located) storage.set('okej.place', JSON.stringify({ [zone]: table[zone] ?? null }));
   const fetch = vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve(places) }));
+  const listeners: Record<string, (event?: object) => void> = {};
   runInNewContext(source + `\ninstallPalette('${placesUrl}')`, {
+    Math,
     document: { documentElement: { dataset }, addEventListener: vi.fn() },
-    window: { addEventListener: vi.fn(), setTimeout: vi.fn() },
+    window: {
+      addEventListener: (type: string, listener: () => void) => (listeners[type] = listener),
+      setTimeout: vi.fn(),
+    },
     clearTimeout: vi.fn(),
     fetch,
     AbortSignal,
     localStorage: {
       getItem: (key: string) => storage.get(key) ?? null,
-      setItem: (key: string, value: string) => storage.set(key, value),
+      setItem(key: string, value: string) {
+        if (blocked) throw new Error('QuotaExceededError');
+        storage.set(key, value);
+      },
     },
     Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: zone }) }) },
     Date: class extends Date {
@@ -42,18 +57,45 @@ function run(
       }
     },
   });
-  return { dataset, storage, fetch };
+  return { dataset, storage, fetch, listeners };
 }
 
 const initial = (...options: Parameters<typeof run>) => run(...options).dataset;
 
 describe('initial palette', () => {
-  it('defaults to cobalt and restores a manual choice regardless of daylight', () => {
-    expect(initial(null).look).toBe('kobalt');
-    expect(initial('unknown').look).toBe('kobalt');
-    for (const look of ['kobalt', 'noc', 'solar', 'siarka']) {
-      expect(initial(look)).toEqual({ mode: look, look });
+  it('draws one of the palettes on the first visit and saves it', () => {
+    const random = vi.spyOn(Math, 'random');
+    for (const saved of [null, 'unknown']) {
+      for (const [index, look] of looks.entries()) {
+        for (const value of [index / 4, index / 4 + 0.2499]) {
+          random.mockReturnValue(value);
+          const { dataset, storage } = run(saved);
+          expect(dataset).toEqual({ mode: look, look });
+          expect(storage.get('okej.palette')).toBe(look);
+        }
+      }
     }
+  });
+
+  it('restores the saved palette without a draw, regardless of daylight', () => {
+    const random = vi.spyOn(Math, 'random');
+    for (const look of looks) expect(initial(look)).toEqual({ mode: look, look });
+    expect(random).not.toHaveBeenCalled();
+  });
+
+  it('keeps the palette on the screen when storage is cleared during a visit', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.6);
+    const { dataset, storage, listeners } = run(null);
+    storage.clear();
+    random.mockReturnValue(0);
+    listeners.storage?.({ key: null });
+    expect(dataset.look).toBe('solar');
+    expect(storage.get('okej.palette')).toBe('solar');
+  });
+
+  it('stays cobalt on every page when nothing can be saved', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.6);
+    expect(initial(null, undefined, undefined, true, true).look).toBe('kobalt');
   });
 
   it('allows an hour after sunset and before sunrise in Warsaw', () => {
@@ -135,7 +177,7 @@ describe('palette dot', () => {
       window: { addEventListener: vi.fn(), setTimeout: vi.fn() },
       clearTimeout: vi.fn(),
       matchMedia: () => ({ matches: false }),
-      localStorage: { getItem: () => null, setItem: vi.fn() },
+      localStorage: { getItem: () => 'kobalt', setItem: vi.fn() },
       HTMLButtonElement: Button,
       HTMLMetaElement: class {},
     });

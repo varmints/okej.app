@@ -54,7 +54,7 @@ function isNight(now, place) {
  */
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- called by the inline script in +layout.svelte
 function installPalette(placesUrl) {
-  let mode = looks[0];
+  let mode = '';
   let timer = 0;
   /** @typedef {Record<string, number[] | null>} Places */
   /** @type {Places} */
@@ -105,13 +105,23 @@ function installPalette(placesUrl) {
     if (document.body) updateLabels();
   }
 
-  /** Read the latest choice, including after a page cache restore or a change of the time zone. */
+  /**
+   * Read the latest choice, including after a page cache restore or a change of the time zone.
+   * A first visit draws one of the palettes and saves it for the next pages and visits.
+   */
   function restore() {
     try {
       const saved = localStorage.getItem(key) || '';
-      mode = looks.includes(saved) || saved === 'auto' ? saved : looks[0];
+      if (looks.includes(saved) || saved === 'auto') mode = saved;
+      else {
+        // If storage is cleared during a visit, keep the palette that is on the screen.
+        const drawn = mode || looks[Math.floor(Math.random() * looks.length)];
+        localStorage.setItem(key, drawn);
+        mode = drawn;
+      }
     } catch {
-      // Keep the choice of this page.
+      // Without storage a draw would change the palette on every page.
+      mode ||= looks[0];
     }
     apply();
     if (mode === 'auto' && places[zone()] === undefined) void locate().then(apply);

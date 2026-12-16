@@ -51,8 +51,10 @@ npm run dev
 
 ## Wygląd
 
-- Na stronie głównej kropka w logo przełącza palety Kobalt, Noc, Solar i Siarka.
-  Przytrzymanie lub Shift + Enter włącza Auto. Wybór pozostaje w `localStorage`.
+- Przy pierwszej wizycie strona losuje jedną z palet: Kobalt, Noc, Solar albo Siarka.
+  Na stronie głównej przełącza je kropka w logo, a przytrzymanie lub Shift + Enter włącza Auto.
+  Wylosowana lub wybrana paleta pozostaje w `localStorage`. Gdy zapis jest zablokowany, zamiast
+  losowania jest Kobalt.
   Auto wybiera Noc od godziny po zachodzie do godziny przed wschodem słońca.
   `src/lib/client/palette.js` korzysta ze strefy czasowej urządzenia i przybliżonych
   współrzędnych z `places.json` (dane zone.tab i aliasy z Kosmische). Plik jest pobierany dopiero
