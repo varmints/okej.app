@@ -45,6 +45,13 @@ export interface Note {
   alternates: Alternates;
 }
 
+/** The catalogue and preview shells never need the Markdown bodies in their page data. */
+export type ProjectCard = Pick<
+  Project,
+  'id' | 'locale' | 'slug' | 'name' | 'category' | 'platforms'
+>;
+export type NoteCard = Pick<Note, 'id' | 'locale' | 'slug' | 'title' | 'date'>;
+
 export interface Page {
   id: string;
   locale: Locale;

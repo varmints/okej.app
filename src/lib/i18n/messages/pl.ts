@@ -38,6 +38,9 @@ const pl = {
     aboutText:
       'Buduję małe narzędzia. Każde robi jedną rzecz. Rozszerzenia piszę w Svelte, nad dźwiękiem pracuję w C++ i Flutterze, a przy zdjęciach pomaga mi Python. W notatkach pokazuję, jak te narzędzia działają od środka.',
     close: 'Zamknij',
+    loading: 'Wczytywanie…',
+    loaded: 'Wczytano.',
+    previewError: 'Nie udało się wczytać podglądu. Otwórz pełną stronę poniżej.',
     fullProject: 'Strona projektu',
     fullNote: 'Strona notatki',
   },

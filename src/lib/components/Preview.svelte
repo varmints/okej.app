@@ -1,11 +1,10 @@
 <script lang="ts">
-  import type { Note, Project } from '#lib/content/types';
+  import type { NoteCard, ProjectCard } from '#lib/content/types';
   import { t } from '#lib/i18n/messages';
   import { href } from '#lib/i18n/routes';
   import { formatDate } from '#lib/i18n/format';
-  import Prose from './Prose.svelte';
   import Arrow from './Arrow.svelte';
-  let { entry }: { entry: Project | Note } = $props();
+  let { entry }: { entry: ProjectCard | NoteCard } = $props();
   const project = $derived('name' in entry);
   const id = $derived((project ? 'project-' : 'note-') + entry.id);
   const m = $derived(t(entry.locale));
@@ -20,7 +19,12 @@
   </div>
   <article>
     <h2 class="title" id="{id}-title">{'name' in entry ? entry.name : entry.title}</h2>
-    <Prose html={entry.html} />
+    <p
+      role="status"
+      data-loading={m.home.loading}
+      data-loaded={m.home.loaded}
+      data-error={m.home.previewError}
+    ></p>
     <a class="more" href={href(entry.locale, project ? 'projects' : 'notes', entry.slug)}>
       {project ? m.home.fullProject : m.home.fullNote}<Arrow />
     </a>

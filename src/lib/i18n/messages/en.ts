@@ -32,6 +32,9 @@ const en: Messages = {
     aboutText:
       'I build small tools that each do one thing. I use Svelte for browser extensions, C++ and Flutter for sound, and Python for photography. In my notes I explain how these tools work.',
     close: 'Close',
+    loading: 'Loading…',
+    loaded: 'Loaded.',
+    previewError: 'Couldn’t load the preview. Use the link below to open the full page.',
     fullProject: 'Full project',
     fullNote: 'Note page',
   },

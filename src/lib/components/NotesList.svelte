@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Note } from '#lib/content/types';
+  import type { NoteCard } from '#lib/content/types';
   import type { Locale } from '#lib/i18n/locales';
   import { formatDate } from '#lib/i18n/format';
   import { t } from '#lib/i18n/messages';
@@ -9,7 +9,7 @@
     notes,
     locale,
     home = false,
-  }: { notes: readonly Note[]; locale: Locale; home?: boolean } = $props();
+  }: { notes: readonly NoteCard[]; locale: Locale; home?: boolean } = $props();
 </script>
 
 {#if notes.length}

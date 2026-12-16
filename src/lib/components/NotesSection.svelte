@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Note } from '#lib/content/types';
+  import type { NoteCard } from '#lib/content/types';
   import type { Locale } from '#lib/i18n/locales';
   import { t } from '#lib/i18n/messages';
   import { href, sections } from '#lib/i18n/routes';
@@ -10,7 +10,7 @@
     locale,
     total,
     home = false,
-  }: { notes: readonly Note[]; locale: Locale; total?: number; home?: boolean } = $props();
+  }: { notes: readonly NoteCard[]; locale: Locale; total?: number; home?: boolean } = $props();
   const m = $derived(t(locale));
 </script>
 

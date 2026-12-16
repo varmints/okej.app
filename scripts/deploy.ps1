@@ -192,7 +192,7 @@ try {
   foreach ($path in $expected.Keys) {
     $response = Assert-Page $path $expected[$path] $types[$path]
     if ($path -eq '/pl') {
-      # SvelteKit links its files relative to the page: ./_app/... here, ../_app/... a level down.
+      # Resolve the stylesheet URL from the deployed HTML, including root-relative asset paths.
       $href = [regex]::Match("$($response.Content)", 'href="([^"]*_app/immutable/[^"]+\.css)"').Groups[1].Value
       if ($href) { $style = [Uri]::new([Uri]"$publicUrl$path", $href).AbsolutePath }
     }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Project } from '#lib/content/types';
+  import type { ProjectCard } from '#lib/content/types';
   import type { Locale } from '#lib/i18n/locales';
   import { t } from '#lib/i18n/messages';
   import { twoDigits } from '#lib/i18n/format';
@@ -10,7 +10,7 @@
     projects,
     locale,
     home = false,
-  }: { projects: readonly Project[]; locale: Locale; home?: boolean } = $props();
+  }: { projects: readonly ProjectCard[]; locale: Locale; home?: boolean } = $props();
   const m = $derived(t(locale));
 </script>
 

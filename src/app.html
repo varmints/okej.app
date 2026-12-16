@@ -15,6 +15,20 @@
       addEventListener('pagereveal', event => {
         if (event.viewTransition && location.hash) event.viewTransition.skipTransition();
       });
+      // After a preview is reloaded as a standalone article, Chrome can still treat Back as
+      // same-document navigation. Only the catalogue can render another path in place.
+      const loadedPath = location.pathname;
+      addEventListener('popstate', event => {
+        if (location.pathname === loadedPath) return;
+        const id = event.state?.preview;
+        if (id && document.getElementById(id)?.matches('dialog')) return;
+        location.reload();
+      });
+      // The entry of a preview opens its full article at the top. From then on the article keeps
+      // the reader's place, as any other page.
+      addEventListener('pagehide', () => {
+        if (!document.querySelector('dialog')) history.scrollRestoration = 'auto';
+      });
     </script>
     %sveltekit.head%
   </head>

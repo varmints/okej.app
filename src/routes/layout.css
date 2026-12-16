@@ -464,6 +464,10 @@ dialog {
   padding: 0 min(6%, 80px);
   overscroll-behavior: contain;
 }
+/* The texts of the previews are longer than the window, so it does not change size as one loads. */
+dialog:not(:has(.prose)) {
+  height: 92dvh;
+}
 dialog::backdrop {
   background: #08080bd6;
 }
@@ -769,6 +773,7 @@ aside a:hover,
   position: relative;
 }
 .view input,
+.quiet,
 .skip:not(:focus) {
   position: absolute;
   clip-path: inset(50%);

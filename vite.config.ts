@@ -40,6 +40,8 @@ export default defineConfig({
       },
       // adapter-node bundles devDependencies into build/, so the server needs no node_modules.
       adapter: adapter(),
+      // The home document also runs at a nested URL while a preview is open.
+      paths: { relative: false },
       // The crawler starts at the language gateway and both home pages and follows every link.
       prerender: { entries: ['*', '/pl', '/en'] },
       version: { name: buildId() },

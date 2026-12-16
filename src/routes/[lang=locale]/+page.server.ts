@@ -10,8 +10,17 @@ export const load: PageServerLoad = ({ params }) => {
   const m = t(locale);
   const notes = getNotes(locale);
   return {
-    projects: getProjects(locale),
-    notes: notes.slice(0, 4),
+    projects: getProjects(locale).map(({ id, slug, name, category, platforms }) => ({
+      id,
+      locale,
+      slug,
+      name,
+      category,
+      platforms,
+    })),
+    notes: notes
+      .slice(0, 4)
+      .map(({ id, slug, title, date }) => ({ id, locale, slug, title, date })),
     noteCount: notes.length,
     meta: {
       locale,

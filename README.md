@@ -66,8 +66,11 @@ npm run dev
 - `Catalogue.svelte` pokazuje cztery okładki w rzędzie, do 1000 px dwie. Okładki i indeks
   przełącza się przyciskami radiowymi i CSS. Animacje respektują `prefers-reduced-motion`.
 - Na stronie głównej zwykłe kliknięcie projektu lub notatki otwiera okno z treścią
-  (`Preview.svelte` i `src/lib/client/reader.js`). Zamyka je też przycisk Wstecz przeglądarki.
-  Każdy wpis ma też własny adres. Bez JavaScriptu link otwiera bezpośrednio stronę wpisu.
+  (`Preview.svelte` i `src/lib/client/reader.js`). Podgląd pobiera tekst z pełnej strony
+  przy pierwszym otwarciu (myszą już przy naciśnięciu przycisku) i pokazuje jej adres w pasku
+  przeglądarki. Wstecz zamyka okno, a Dalej otwiera je ponownie. Odświeżenie, skopiowany link
+  i nawigacja bez JavaScriptu prowadzą do pełnej strony wpisu. Po powrocie katalog ma ten sam
+  widok i to samo miejsce.
   Nagłówki sekcji prowadzą do pełnych list i strony o autorze.
 
 ## Obrazki podglądu linków
