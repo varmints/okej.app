@@ -21,22 +21,14 @@
   <noscript><meta http-equiv="refresh" content="0; url={href(fallbackLocale)}" /></noscript>
 </svelte:head>
 
-<main class="mx-auto flex min-h-dvh max-w-[560px] flex-col justify-center px-5 py-16">
-  <Logo tag="h1" class="text-[26px]" />
+<main class="gateway">
+  <h1 class="wordmark" aria-label="okej.app"><Logo /></h1>
   {#each locales as locale (locale)}
-    <p lang={locale} class="mt-3 text-[20px] leading-[1.55] text-lede">
-      {t(locale).gateway.tagline}
-    </p>
+    <p lang={locale}>{t(locale).gateway.tagline}</p>
   {/each}
-  <nav aria-label={chooseLabel} class="mt-8 flex flex-wrap gap-3">
+  <nav aria-label={chooseLabel} class="actions">
     {#each locales as locale (locale)}
-      <a
-        href={href(locale)}
-        hreflang={locale}
-        lang={locale}
-        data-lang={locale}
-        class="btn border-2 border-edge text-fg hover:border-fg"
-      >
+      <a href={href(locale)} hreflang={locale} lang={locale} data-lang={locale}>
         {localeInfo[locale].name}
       </a>
     {/each}

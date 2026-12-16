@@ -128,26 +128,7 @@ function date(source: Source, key: string): string {
   return value;
 }
 
-/**
- * @param source
- * @param key
- * @param count
- * @returns The texts of a list field with exactly this many entries.
- */
-function texts(source: Source, key: string, count: number): string[] {
-  const value = source.data[key];
-  if (!Array.isArray(value) || value.length !== count) {
-    fail(source.file, `"${key}" must list ${count} texts`);
-  }
-  return value.map((item: unknown) => {
-    if (typeof item !== 'string' || item.trim() === '') {
-      fail(source.file, `"${key}" must list ${count} texts`);
-    }
-    return item.trim();
-  });
-}
-
-const projectKeys = ['title', 'category', 'summary', 'description', 'knobs'];
+const projectKeys = ['title', 'category', 'summary', 'description'];
 
 /**
  * @param definition
@@ -156,13 +137,11 @@ const projectKeys = ['title', 'category', 'summary', 'description', 'knobs'];
  */
 function toProject(definition: ProjectDefinition, source: Source): Project {
   checkKeys(source, projectKeys);
-  const labels = texts(source, 'knobs', definition.knobAngles.length);
   return {
     id: definition.id,
     locale: source.locale,
     slug: definition.id,
     name: definition.name,
-    color: definition.color,
     title: text(source, 'title'),
     category: text(source, 'category'),
     summary: text(source, 'summary'),
@@ -170,12 +149,6 @@ function toProject(definition: ProjectDefinition, source: Source): Project {
     platforms: definition.platforms,
     stack: definition.stack,
     links: definition.links,
-    knobs: labels.map((label, index) => ({
-      label,
-      angle: definition.knobAngles[index] ?? 0,
-      accent: index === definition.accentKnob,
-    })),
-    patch: definition.patch,
     html: source.html,
   };
 }
@@ -301,7 +274,7 @@ const pages = loadPages();
 
 /**
  * @param locale
- * @returns All projects, in the rack's order.
+ * @returns All projects, in catalogue order.
  */
 export function getProjects(locale: Locale): readonly Project[] {
   return projects.get(locale) ?? [];

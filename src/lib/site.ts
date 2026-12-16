@@ -12,6 +12,8 @@ export interface SiteConfig {
   email: string;
   /** GitHub profile URL. While it is empty, the site shows no GitHub link. */
   github: string;
+  /** Instagram profile URL shown in the contact section. */
+  instagram: string;
   /** First year of the copyright line. */
   since: number;
 }
@@ -22,5 +24,6 @@ export const site: SiteConfig = {
   authorName: '',
   email: 'support@okej.app',
   github: 'https://github.com/varmints',
+  instagram: 'https://www.instagram.com/foto.tfurca/',
   since: 2026,
 };

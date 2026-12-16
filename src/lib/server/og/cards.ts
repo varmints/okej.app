@@ -1,5 +1,4 @@
-import { moduleCode, projectDefinitions } from '#lib/content/projects';
-import type { Knob } from '#lib/content/types';
+import { projectDefinitions } from '#lib/content/projects';
 import { formatDate } from '#lib/i18n/format';
 import { locales, type Locale } from '#lib/i18n/locales';
 import { t } from '#lib/i18n/messages';
@@ -7,40 +6,17 @@ import { href, parsePublicPath, type Section } from '#lib/i18n/routes';
 import type { OgImage } from '#lib/seo';
 import { getNote, getNotes, getPage, getProject, getProjects } from '#lib/server/content';
 
-/** A label in the bottom right corner of a card, with an LED when it has a color. */
-export interface OgTag {
-  label: string;
-  color?: string;
-}
-
-/**
- * What the link preview image of a page shows. render.ts draws it as a module panel in a rack.
- */
+/** A catalogue page as a link preview. */
 export interface OgCard {
   locale: Locale;
-  /** Public path of the page. */
   path: string;
-  /** Small capitals above the title. */
   kicker: string;
-  /** The code printed between the panel's top screws, e.g. a module's number. */
-  code?: string;
   title: string;
-  /** One or two sentences under the stripe. */
   text: string;
-  /** Color of the LED and the stripe; the accent when it is missing. */
-  color?: string;
-  /** Colors the stripe is split into, for pages about all the projects. */
-  stripe?: readonly string[];
-  /** The module's knobs, beside the text. */
-  knobs?: readonly Knob[];
-  tags: readonly OgTag[];
+  tags: readonly string[];
 }
 
-const moduleColors: readonly string[] = projectDefinitions.map(project => project.color);
-const moduleTags: readonly OgTag[] = projectDefinitions.map(({ name, color }) => ({
-  label: name,
-  color,
-}));
+const projectNames = projectDefinitions.map(project => project.name);
 
 /** What a card shows, apart from the page it belongs to. */
 type CardContent = Omit<OgCard, 'locale' | 'path'>;
@@ -55,25 +31,23 @@ function pageCard(locale: Locale, section: Section | undefined): CardContent | u
   switch (section) {
     case undefined:
       return {
-        kicker: m.home.kicker,
+        kicker: m.nav.projects,
         title: m.home.title,
-        text: m.home.card,
-        stripe: moduleColors,
-        tags: moduleTags,
+        text: m.home.lede,
+        tags: projectNames,
       };
     case 'projects':
       return {
-        kicker: m.projects.kicker,
+        kicker: m.home.title,
         title: m.projects.title,
-        text: m.projects.card,
-        stripe: moduleColors,
-        tags: moduleTags,
+        text: m.projects.description,
+        tags: projectNames,
       };
     case 'notes':
-      return { kicker: m.notes.kicker, title: m.notes.title, text: m.notes.card, tags: [] };
+      return { kicker: m.home.title, title: m.notes.title, text: m.notes.card, tags: [] };
     case 'about': {
       const page = getPage(locale, 'about');
-      return { kicker: m.home.rackStudio, title: page.title, text: page.description, tags: [] };
+      return { kicker: m.home.title, title: page.title, text: page.description, tags: [] };
     }
     case 'feed':
       return undefined;
@@ -96,12 +70,9 @@ function entryCard(
     return (
       project && {
         kicker: project.category,
-        code: moduleCode(project.id),
         title: project.name,
         text: project.summary,
-        color: project.color,
-        knobs: project.knobs,
-        tags: project.platforms.map(label => ({ label })),
+        tags: project.platforms,
       }
     );
   }
@@ -113,8 +84,7 @@ function entryCard(
     kicker: `${t(locale).notes.title} · ${formatDate(locale, note.date)}`,
     title: note.title,
     text: note.description,
-    ...(project ? { color: project.color } : {}),
-    tags: project ? [{ label: project.name, color: project.color }] : [],
+    tags: project ? [project.name] : [],
   };
 }
 

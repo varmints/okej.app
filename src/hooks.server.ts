@@ -3,10 +3,10 @@ import { fallbackLocale } from '#lib/i18n/locales';
 import { localeFromPath } from '#lib/i18n/routes';
 
 /**
- * Fonts of the first screen, Latin subset: Fraunces for text, Barlow Condensed for headings.
+ * Fonts of the first screen, Latin subset: Space Grotesk for text, Archivo for headings.
  * SvelteKit names each font by its source file, without the hash of the built one.
  */
-const firstScreenFonts = /\/(?:fraunces-latin-full|barlow-condensed-latin-700)-normal\.woff2$/;
+const firstScreenFonts = /\/(?:space-grotesk-latin-wght|archivo-latin-standard)-normal\.woff2$/;
 
 export const handle: Handle = ({ event, resolve }) => {
   const lang = localeFromPath(event.url.pathname) ?? fallbackLocale;

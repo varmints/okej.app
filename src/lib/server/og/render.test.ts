@@ -33,29 +33,31 @@ describe('renderOgCard', () => {
       );
 
       expect(panel && title && text && footer, card.path).toBeTruthy();
+      expect(panel!.left + panel!.width, card.path).toBeLessThanOrEqual(ogImageSize.width);
+      expect(bottom(panel!), card.path).toBeLessThanOrEqual(ogImageSize.height);
       expect(bottom(title!), card.path).toBeLessThan(text!.top);
       expect(bottom(text!) + 24, card.path).toBeLessThanOrEqual(footer!.top);
       expect(bottom(footer!) + 30, card.path).toBeLessThanOrEqual(bottom(panel!));
     }
   }, 60_000);
 
-  it('ends the cable of the logo in the middle of its second jack', async () => {
+  it('places the logo above the title', async () => {
     const [card] = ogCards();
     expect(card).toBeDefined();
     const boxes = new Map<string, SatoriNode>();
     await ogCardSvg(card, node => {
       if (typeof node.key === 'string') boxes.set(node.key, node);
     });
-    const [cable, jack] = ['logo-cable', 'logo-jack-end'].map(key => boxes.get(key));
-
-    expect(cable && jack).toBeTruthy();
-    expect(cable!.left + cable!.width).toBeCloseTo(jack!.left + jack!.width / 2, 0);
+    const mark = boxes.get('mark');
+    const title = boxes.get('title');
+    expect(mark && title).toBeTruthy();
+    expect(bottom(mark!)).toBeLessThan(title!.top);
   });
 
   it('uses the colors of the site', async () => {
     const css = await readFile('src/routes/layout.css', 'utf8');
     for (const [name, value] of Object.entries(palette)) {
-      expect(css).toContain(`--color-${name}: ${value};`);
+      expect(css).toContain(`--${name}: ${value};`);
     }
   });
 });

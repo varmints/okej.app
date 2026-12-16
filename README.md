@@ -37,55 +37,46 @@ npm run dev
 
 ## Treści
 
-- **Projekty:** `src/content/projects/<id>/pl.md` i `en.md`, oba wymagane. Pola: `title`,
-  `category`, `summary`, `description` i `knobs` (trzy podpisy gałek). Kolor, platformy, technologie,
-  linki i kolejność w racku ustawia `src/lib/content/projects.ts`.
+- **Projekty:** `src/content/projects/<id>/pl.md` i `en.md`, oba wymagane. Pola to `title`,
+  `category`, `summary` i `description`. Platformy, technologie, linki i kolejność w katalogu
+  ustawia `src/lib/content/projects.ts`. Każdy projekt ma w `CoverArt.svelte` symbol SVG
+  z identyfikatorem `cover-<id>`.
 - **Notatki:** `src/content/notes/<id>/pl.md` i `en.md`; notatka może mieć jedną wersję językową.
   Pola: `title`, `slug`, `description`, `date` (RRRR-MM-DD) oraz opcjonalnie `updated`, `project`
   (id projektu) i `draft: true` – szkic widać tylko w `npm run dev`.
 - **O mnie:** `src/content/pages/about/pl.md` i `en.md`.
-- **Dane strony:** `src/lib/site.ts` (autor, e-mail, GitHub). Puste pola są ukrywane.
+- **Dane strony:** `src/lib/site.ts` (autor, e-mail, GitHub, Instagram). Puste pola są ukrywane.
 - Budowanie przerywa się na nieznanym polu, złej dacie, brakującej wersji projektu albo powtórzonym
   `slug`, z nazwą pliku w komunikacie.
 
 ## Wygląd
 
-- Kolory, fonty i ruch są w `src/routes/layout.css`. Kolory modułów oznaczają tylko diody, paski,
-  kable, podkreślenia i ozdobne litery w konturze, nigdy tekst do czytania.
-- Nadtytuł biegnie pionowo obok tytułu na każdym ekranie (`KickerTitle`). Od 1024 px dochodzą
-  opisy na bokach szafy (`cheeks` w `RackFrame`) i zaślepki (`BlankPanel`) z dużymi literami w
-  konturze, które wypełniają resztę kolumny; od 1280 px obok notatki biegnie nazwa jej projektu.
-  Boki, zaślepki i litery w konturze są tylko ozdobą (`aria-hidden`).
-- Na telefonach (poniżej 640 px) strona jest ułożona jak panel syntezatora, a nie lista. Nawigacja
-  to rząd klawiszy jak kroki sekwencera, z zapaloną diodą przy bieżącym dziale, a liczniki na
-  stronie głównej stoją w pasku jak pola wyświetlacza. Szafy sięgają krawędzi ekranu. Moduły
-  projektów stoją obok siebie w rzędzie przewijanym w bok, z kablem z pierwszego do drugiego i
-  diodami pod spodem, z których świeci ta modułu na widoku. „O mnie” i „Kontakt” to dwa wąskie
-  moduły obok siebie: adres e-mail jest w małym wyświetlaczu, a gniazda stoją w kolumnie.
-- Logo (`Logo.svelte`) to gniazdo z wtykiem, nazwa i kabel krosowy biegnący pod nią do drugiego,
-  mniejszego gniazda. W nagłówku po otwarciu strony przebiega po kablu sygnał, a na stronie
-  głównej kabel najpierw opada na miejsce. Po najechaniu kabel podskakuje, a sygnał biegnie co
-  chwilę. Ten sam znak jest w `static/favicon.svg` i na obrazkach podglądu linków.
-- Fonty są w paczkach Fontsource i serwowane z okej.app: tekst to Fraunces (zmienny, z osiami `SOFT`
-  60 i `WONK` 1), nagłówki i etykiety to Barlow Condensed, a daty, numery i specyfikacje to DM Mono.
-  Łacińskie pliki fontów pierwszego ekranu, Fraunces i Barlow Condensed 700, są wczytywane z
-  wyprzedzeniem: wybiera je do `<link rel="preload">` hook w `src/hooks.server.ts`.
-- Animacje są w samym CSS, bo strony nie mają JavaScriptu. Wszystko, co rusza się samo (wejście
-  treści, gałki, diody, oscyloskop, kabel, logo), kończy się przed upływem 5 sekund. Pojawianie
-  się przy przewijaniu, pasek postępu czytania i diody pod rzędem modułów na telefonie działają
-  tylko w przeglądarkach z animacjami sterowanymi przewijaniem; gdzie ich nie ma, wszystkie diody
-  świecą. Przy `prefers-reduced-motion: reduce` nic się nie porusza.
+- Na stronie głównej kropka w logo przełącza palety Kobalt, Noc, Solar i Siarka.
+  Przytrzymanie lub Shift + Enter włącza Auto. Wybór pozostaje w `localStorage`.
+  Auto wybiera Noc od godziny po zachodzie do godziny przed wschodem słońca.
+  `src/lib/client/palette.js` korzysta ze strefy czasowej urządzenia i przybliżonych
+  współrzędnych z `places.json` (dane zone.tab i aliasy z Kosmische). Plik jest pobierany dopiero
+  przy włączeniu Auto, a pozycja bieżącej strefy zostaje w `localStorage`. Dla stref bez
+  współrzędnych obowiązują godziny 20–7. Bez JavaScriptu zostaje Kobalt.
+
+- Katalog, typografia i ruch są w `src/routes/layout.css`. Nagłówki używają Archivo, tekst
+  Space Grotesk. Rozmiary tekstu są w `rem`, żeby rosły z tekstem ustawionym w przeglądarce.
+  Pliki z Fontsource są serwowane z okej.app. Hook w `src/hooks.server.ts` ładuje
+  z wyprzedzeniem podstawowe łacińskie zestawy obu krojów.
+- `Catalogue.svelte` pokazuje cztery okładki w rzędzie, do 1000 px dwie. Okładki i indeks
+  przełącza się przyciskami radiowymi i CSS. Animacje respektują `prefers-reduced-motion`.
+- Na stronie głównej zwykłe kliknięcie projektu lub notatki otwiera okno z treścią
+  (`Preview.svelte` i `src/lib/client/reader.js`). Zamyka je też przycisk Wstecz przeglądarki.
+  Każdy wpis ma też własny adres. Bez JavaScriptu link otwiera bezpośrednio stronę wpisu.
+  Nagłówki sekcji prowadzą do pełnych list i strony o autorze.
 
 ## Obrazki podglądu linków
 
 - Każda strona z mapy strony ma obrazek 1200×630 pod `/og/<adres strony>.png`, np.
-  `/og/pl/projekty/kosmische.png`. Pokazuje stronę jako moduł w racku, a `og:image`, `twitter:card`
-  i opis obrazka (`og:image:alt`) ustawia `src/lib/components/Seo.svelte`.
-- Obrazki rysują przy budowaniu satori i resvg (`src/lib/server/og/render.ts`); treść kart ustala
-  `src/lib/server/og/cards.ts`. Serwer na small.pl ich nie rysuje i nie potrzebuje tych paczek.
-- satori nie czyta fontów zmiennych, więc tekst na obrazkach to statyczny Fraunces
-  (`@fontsource/fraunces`). Testy sprawdzają, czy kolory obrazków zgadzają się z `layout.css` i czy
-  tekst każdej karty mieści się nad stopką.
+  `/og/pl/projekty/kosmische.png`. Metadane ustawia `src/lib/components/Seo.svelte`.
+- Treść kart ustala `src/lib/server/og/cards.ts`. Obrazki powstają podczas budowania
+  w `src/lib/server/og/render.ts` z użyciem satori, resvg oraz statycznych wersji Archivo
+  i Space Grotesk. Testy sprawdzają wymiary, kolory oraz rozmieszczenie tekstów i logo.
 
 ## Wdrożenie na small.pl
 

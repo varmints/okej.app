@@ -1,66 +1,60 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { twoDigits } from '#lib/i18n/format';
-  import type { Locale } from '#lib/i18n/locales';
+  import { locales, localeInfo, type Locale } from '#lib/i18n/locales';
   import { t } from '#lib/i18n/messages';
-  import { href, navSections, parsePublicPath, type Alternates } from '#lib/i18n/routes';
-  import LanguageSwitch from './LanguageSwitch.svelte';
+  import { href, navSections, parsePublicPath, sections, type Alternates } from '#lib/i18n/routes';
   import Logo from './Logo.svelte';
-  import Led from './rack/Led.svelte';
+  import Arrow from './Arrow.svelte';
 
-  interface Props {
-    locale: Locale;
-    alternates: Alternates;
-  }
-
-  let { locale, alternates }: Props = $props();
-
-  const m = $derived(t(locale));
+  let { locale, alternates }: { locale: Locale; alternates: Alternates } = $props();
   const here = $derived(parsePublicPath(page.url.pathname));
-  const isHome = $derived(here !== null && here.section === undefined);
-
-  /** A section's link is the current page on its list, and "true" on its entries. */
-  const items = $derived([
-    ...navSections.map(section => ({
-      label: m.nav[section],
-      path: href(locale, section),
-      current:
-        here?.section === section ? (here.slug ? ('true' as const) : ('page' as const)) : undefined,
-    })),
-    { label: m.nav.contact, path: `${href(locale, 'about')}#${m.contact.id}`, current: undefined },
-  ]);
+  const home = $derived(page.url.pathname === href(locale));
+  const m = $derived(t(locale));
 </script>
 
-<!-- On phones the language switch stays beside the logo, and the navigation goes under them as a
-     row of keys, like the steps of a sequencer (see .nav-keys). -->
-<header
-  class="flex flex-wrap items-center justify-between gap-x-3 gap-y-4 border-b border-line pt-4 pb-5 caps sm:gap-3 sm:py-5"
->
-  <Logo href={href(locale)} current={isHome} intro={isHome} class="text-[26px]" />
-  <div class="contents sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-3">
-    <nav aria-label={m.nav.label} class="order-last w-full sm:order-none sm:w-auto">
-      <ul class="nav-keys flex flex-wrap gap-x-6 gap-y-1 text-base font-semibold tracking-[0.12em]">
-        {#each items as item, index (item.path)}
-          <li>
-            <a
-              href={item.path}
-              aria-current={item.current}
-              class="nav-key inline-flex min-h-11 items-center"
-            >
-              <span class="nav-key-face inline-flex items-baseline gap-1.5">
-                <span aria-hidden="true" class="inline-flex items-center gap-1.5">
-                  <span class="sm:hidden"><Led size="sm" lit={item.current !== undefined} /></span>
-                  <span class="readout text-[11px] font-normal text-fg-muted">
-                    {twoDigits(index + 1)}
-                  </span>
-                </span>
-                <span class="nav-label">{item.label}</span>
-              </span>
-            </a>
-          </li>
-        {/each}
-      </ul>
+<header>
+  <div class="top wrap">
+    <nav class="primary" aria-label={m.nav.label}>
+      {#each navSections as section (section)}
+        <a
+          href={home ? '#' + sections[section][locale] : href(locale, section)}
+          aria-current={here?.section === section ? (here.slug ? 'true' : 'page') : undefined}
+        >
+          {m.nav[section]}
+        </a>
+      {/each}
+      <a href="#{m.contact.id}">{m.nav.contact}<Arrow /></a>
     </nav>
-    <LanguageSwitch {locale} {alternates} />
+    <div class="language" role="group" aria-label={m.language.label}>
+      {#each locales as lang, i (lang)}
+        {#if i}<span aria-hidden="true">/</span>{/if}
+        <a
+          href={alternates[lang] ?? href(lang)}
+          hreflang={lang}
+          {lang}
+          data-lang={lang}
+          aria-label="{lang.toUpperCase()} – {localeInfo[lang].name}"
+          aria-current={lang === locale ? 'page' : undefined}
+        >
+          {lang.toUpperCase()}
+        </a>
+      {/each}
+    </div>
   </div>
+  {#if home}
+    <div class="mast wrap">
+      <h1 class="wordmark" aria-label="okej.app"><Logo palette={m.palette} /></h1>
+      <div id="palette-status" role="status"></div>
+      <div class="caption">
+        <p>{m.home.lede}</p>
+        <a class="down" href="#{sections.projects[locale]}" aria-label={m.nav.projects}>
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  {:else}
+    <div class="wrap">
+      <a class="wordmark compact" href={href(locale)} aria-label="okej.app"><Logo /></a>
+    </div>
+  {/if}
 </header>

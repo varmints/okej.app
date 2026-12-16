@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#1b1b1d" />
-  <circle cx="16" cy="13" r="10.5" fill="#b4b4ae" />
-  <circle cx="16" cy="13" r="7" fill="#8e8e88" />
-  <path d="M16 13V32" stroke="#f76b15" stroke-width="4.6" />
-  <circle cx="16" cy="13" r="6.2" fill="#2c2c30" />
-  <circle cx="16" cy="13" r="3" fill="#f76b15" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 -25 591 584">
+<style>svg{color:#101013}@media(prefers-color-scheme:dark){svg{color:#fff}}</style>
+<path
+          id="o"
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M0 316C0 129 148 0 325 0C456 0 541 90 541 222C541 403 396 534 215 534C82 534 0 445 0 316ZM204 276C204 215 235 178 280 178C319 178 336 205 336 254C336 316 305 356 260 356C221 356 204 325 204 276Z"
+        />
 </svg>

@@ -30,3 +30,5 @@ Endless playback is not always the goal, for example when someone falls asleep t
 ## Few permissions
 
 Endlessly works only on `www.youtube.com` and `music.youtube.com`, asks only for the `storage` permission and sends nothing anywhere. The site switches and the play limit sync with the browser account through `storage.sync`.
+
+Install Endlessly for [Chrome](https://chromewebstore.google.com/detail/endlessly-youtube-i-youtu/akdchfbnnblecnmhneogokjnkclgpind), [Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/endlessly-youtube-i-yout/monhoafaaipibnkigjfklfjpphaopmfb) or [Firefox](https://addons.mozilla.org/en-US/firefox/addon/endlessly-youtube/).

@@ -1,12 +1,13 @@
 ---
-title: BeFox&Sleep — a Chrome extension for working with an Instagram account
+title: BeFox&Sleep — an Instagram extension for Chrome and Edge
 category: Instagram extension
 summary: Follow queues, stories, welcome messages and analysis of your data export.
-description: A Chrome extension that runs follow and unfollow queues, watches stories, sends welcome messages and analyzes your Instagram data export.
-knobs: [Queue, Pause 3 h, Export]
+description: A Chrome and Edge extension that runs follow and unfollow queues, watches stories, sends welcome messages and analyzes your Instagram data export.
 ---
 
-BeFox&Sleep is a Chrome extension that automates work with an Instagram account: unfollowing chosen profiles, following from a queue, watching stories, welcome messages, post reactions and tools for the data about relationships between accounts. More at [befoxandsleep.okej.app](https://befoxandsleep.okej.app/).
+BeFox&Sleep automates tasks on Instagram. The extension can follow accounts from a queue, unfollow selected profiles, watch stories, send welcome messages and react to posts. It also helps you analyze connections between accounts. More at [befoxandsleep.okej.app](https://befoxandsleep.okej.app/).
+
+Install BeFox&Sleep for [Chrome](https://chromewebstore.google.com/detail/instagram-unfollow-non-fo/iokjdmcjdjbpmgedgbjffpoojclbclll) or [Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/instagram-unfollow-nonfo/mmjceobclnmlggghdijaggcmnckohnel).
 
 ## Queues and pauses
 

@@ -1,5 +1,4 @@
-// Every page is built to static HTML. Pages need no client-side JavaScript: the only scripts
-// are the small inline ones in +layout.svelte and the language gateway.
+// Static HTML with small scripts for language, palettes and previews.
 export const prerender = true;
 export const csr = false;
 export const trailingSlash = 'never';

@@ -9,14 +9,6 @@ export interface ProjectLink {
   url: string;
 }
 
-/** A decorative knob of a module: its label and the angle of its pointer. */
-export interface Knob {
-  label: string;
-  angle: number;
-  /** The pointer has the module's color. */
-  accent: boolean;
-}
-
 /** A project in one language: its registry entry and its Markdown file. */
 export interface Project {
   id: string;
@@ -24,19 +16,16 @@ export interface Project {
   /** Slug of the project page, the same in every language. */
   slug: string;
   name: string;
-  color: string;
   /** Title of the project page. */
   title: string;
   category: string;
-  /** One sentence for the module. */
+  /** One sentence for the link preview. */
   summary: string;
   /** Meta description. */
   description: string;
   platforms: readonly string[];
   stack: readonly string[];
   links: readonly ProjectLink[];
-  knobs: readonly Knob[];
-  patch: 'in' | 'out';
   html: string;
 }
 

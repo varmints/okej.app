@@ -8,7 +8,7 @@ Buduję małe narzędzia i instrumenty: rozszerzenia przeglądarki w Svelte, syn
 ## Projekty
 
 - **[Endlessly](/pl/projekty/endlessly)** – rozszerzenie do Chrome, Edge i Firefoksa, które odpowiada YouTube na „Kontynuować oglądanie?”, więc muzyka i filmy grają dalej.
-- **[BeFox&Sleep](/pl/projekty/befox-and-sleep)** – rozszerzenie do Chrome do pracy z kontem na Instagramie: kolejki obserwowania, relacje, wiadomości powitalne i analiza eksportu danych.
+- **[BeFox&Sleep](/pl/projekty/befox-and-sleep)** – rozszerzenie do Chrome i Edge, które obsługuje kolejki obserwowania, relacje, wiadomości powitalne i analizę eksportu danych z Instagrama.
 - **[Kosmische](/pl/projekty/kosmische)** – syntezator z dwoma oscylatorami i 16-krokowym sekwencerem. Gra w przeglądarce, na Windows i Androidzie oraz w DAW jako wtyczka VST3.
 - **[RAW Automation](/pl/projekty/raw-automation)** – wtyczka do Lightroom Classic i skrypty w Pythonie do seryjnej obróbki plików RAW, bez klikania przy każdej próbie ustawień.
 
@@ -32,4 +32,4 @@ W [notatkach](/pl/notatki) opisuję pojedyncze rozwiązania z projektów: jak En
 
 okej.app powstała w SvelteKit, tym samym frameworku, w którym są interfejsy moich rozszerzeń. Strony są generowane z góry do statycznego HTML, działają bez JavaScriptu i mają wersję polską oraz angielską. Adres główny wybiera język sam: polski dla odwiedzających z Polski, angielski dla pozostałych.
 
-Wygląd nawiązuje do syntezatorów modułowych: każdy projekt to osobny moduł w racku, z diodą w swoim kolorze i gałkami, a moduły łączy kabel krosowy. Nagłówki są złożone krojem Barlow Condensed, tekst krojem Fraunces, a daty i liczby krojem DM Mono. Oscyloskop na stronie głównej reaguje na kliknięcia.
+Każdy projekt ma własną geometryczną okładkę. Na stronie głównej można przełączyć okładki na indeks z listą platform. Nagłówki składam krojem Archivo, a tekst krojem Space Grotesk.

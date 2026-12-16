@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GET as sitemap } from '../../../routes/sitemap.xml/+server';
-import { moduleCode, projectDefinitions } from '#lib/content/projects';
+import { projectDefinitions } from '#lib/content/projects';
 import { formatDate } from '#lib/i18n/format';
 import { locales } from '#lib/i18n/locales';
 import { href } from '#lib/i18n/routes';
@@ -35,19 +35,16 @@ describe('link preview cards', () => {
     }
   });
 
-  it('show each project as its module', () => {
+  it('identify projects by category and platform', () => {
     for (const locale of locales) {
       for (const project of getProjects(locale)) {
         const card = ogCard(href(locale, 'projects', project.slug));
         expect(card).toMatchObject({
           locale,
           kicker: project.category,
-          code: moduleCode(project.id),
           title: project.name,
           text: project.summary,
-          color: project.color,
-          knobs: project.knobs,
-          tags: project.platforms.map(label => ({ label })),
+          tags: project.platforms,
         });
       }
     }
@@ -60,17 +57,16 @@ describe('link preview cards', () => {
         const project = note.project ? getProject(locale, note.project) : undefined;
         expect(card?.title).toBe(note.title);
         expect(card?.kicker).toContain(formatDate(locale, note.date));
-        expect(card?.color).toBe(project?.color);
-        expect(card?.tags).toEqual(project ? [{ label: project.name, color: project.color }] : []);
+        expect(card?.tags).toEqual(project ? [project.name] : []);
       }
     }
   });
 
-  it('give the pages about all projects a stripe of every module', () => {
-    const colors = projectDefinitions.map(project => project.color);
+  it('list the projects in catalogue order', () => {
+    const names = projectDefinitions.map(project => project.name);
     for (const locale of locales) {
-      expect(ogCard(href(locale))?.stripe).toEqual(colors);
-      expect(ogCard(href(locale, 'projects'))?.stripe).toEqual(colors);
+      expect(ogCard(href(locale))?.tags).toEqual(names);
+      expect(ogCard(href(locale, 'projects'))?.tags).toEqual(names);
     }
   });
 });

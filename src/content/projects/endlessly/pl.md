@@ -3,10 +3,11 @@ title: Endlessly — rozszerzenie, które odpowiada YouTube na „Kontynuować o
 category: Rozszerzenie przeglądarki
 summary: Odpowiada YouTube na „Kontynuować oglądanie?”, więc muzyka i filmy grają dalej.
 description: Rozszerzenie do Chrome, Edge i Firefoksa, które odpowiada YouTube na „Kontynuować oglądanie?”. Prosi tylko o uprawnienie storage i niczego nie wysyła.
-knobs: [Limit, Skórka, Język]
 ---
 
 Endlessly odpowiada YouTube na pytanie „Kontynuować oglądanie?”, więc muzyka i filmy grają dalej. Działa na `www.youtube.com` i `music.youtube.com`, prosi tylko o uprawnienie `storage` i niczego nigdzie nie wysyła.
+
+Zainstaluj Endlessly w [Chrome](https://chromewebstore.google.com/detail/endlessly-youtube-i-youtu/akdchfbnnblecnmhneogokjnkclgpind), [Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/endlessly-youtube-i-yout/monhoafaaipibnkigjfklfjpphaopmfb) lub [Firefoksie](https://addons.mozilla.org/pl/firefox/addon/endlessly-youtube/).
 
 ## Jak działa
 

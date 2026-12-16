@@ -8,7 +8,7 @@ I build small tools and instruments: browser extensions in Svelte, a synthesizer
 ## Projects
 
 - **[Endlessly](/en/projects/endlessly)** – a Chrome, Edge and Firefox extension that answers YouTube’s “Continue watching?”, so music and videos keep playing.
-- **[BeFox&Sleep](/en/projects/befox-and-sleep)** – a Chrome extension for working with an Instagram account: follow queues, stories, welcome messages and analysis of your data export.
+- **[BeFox&Sleep](/en/projects/befox-and-sleep)** – a Chrome and Edge extension for managing Instagram follow queues, watching stories, sending welcome messages and analyzing your data export.
 - **[Kosmische](/en/projects/kosmische)** – a synthesizer with two oscillators and a 16-step sequencer. It plays in the browser, on Windows and Android, and in a DAW as a VST3 plugin.
 - **[RAW Automation](/en/projects/raw-automation)** – a Lightroom Classic plugin and Python scripts for batch RAW editing, with no clicking for each trial of the adjustments.
 
@@ -32,4 +32,4 @@ In the [notes](/en/notes) I describe single solutions from the projects: how End
 
 okej.app is built with SvelteKit, the same framework as the interfaces of my extensions. Its pages are generated ahead of time as static HTML, work without JavaScript and come in Polish and English. The main address picks the language by itself: Polish for visitors from Poland, English for everyone else.
 
-The look borrows from modular synthesizers: each project is a module in a rack, with an LED in its own color and knobs, and a patch cable connects the modules. Headings are set in Barlow Condensed, the text in Fraunces, and dates and numbers in DM Mono. The oscilloscope on the home page responds to clicks.
+Each project has its own geometric cover. On the home page you can switch from covers to an index that lists the platforms. Headings use Archivo and body text uses Space Grotesk.

@@ -1,12 +1,13 @@
 ---
-title: BeFox&Sleep — rozszerzenie do Chrome do pracy z kontem na Instagramie
+title: BeFox&Sleep — rozszerzenie do obsługi Instagrama w Chrome i Edge
 category: Rozszerzenie do Instagrama
 summary: Kolejki obserwowania, relacje, wiadomości powitalne i analiza eksportu danych.
-description: Rozszerzenie do Chrome, które prowadzi kolejki obserwowania i odobserwowywania, ogląda relacje, wysyła wiadomości powitalne i analizuje eksport danych z Instagrama.
-knobs: [Kolejka, Pauza 3 h, Eksport]
+description: Rozszerzenie do Chrome i Edge, które prowadzi kolejki obserwowania i odobserwowywania, ogląda relacje, wysyła wiadomości powitalne i analizuje eksport danych z Instagrama.
 ---
 
-BeFox&Sleep to rozszerzenie do Chrome, które automatyzuje pracę z kontem na Instagramie: odobserwowywanie wybranych profili, obserwowanie z kolejki, oglądanie relacji, wiadomości powitalne, reakcje na posty i narzędzia do danych o relacjach między kontami. Więcej na [befoxandsleep.okej.app](https://befoxandsleep.okej.app/).
+BeFox&Sleep automatyzuje pracę z kontem na Instagramie. Rozszerzenie obsługuje kolejki obserwowania, odobserwowywanie wybranych profili, oglądanie relacji, wiadomości powitalne i reakcje na posty. Pozwala też analizować powiązania między kontami. Więcej na [befoxandsleep.okej.app](https://befoxandsleep.okej.app/).
+
+Zainstaluj BeFox&Sleep w [Chrome](https://chromewebstore.google.com/detail/instagram-unfollow-non-fo/iokjdmcjdjbpmgedgbjffpoojclbclll) lub [Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/instagram-unfollow-nonfo/mmjceobclnmlggghdijaggcmnckohnel).
 
 ## Kolejki i przerwy
 

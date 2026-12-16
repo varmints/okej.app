@@ -30,3 +30,5 @@ Granie bez końca nie zawsze jest celem, na przykład gdy ktoś zasypia przy muz
 ## Mało uprawnień
 
 Endlessly działa tylko na `www.youtube.com` i `music.youtube.com`, prosi wyłącznie o uprawnienie `storage` i niczego nie wysyła. Przełączniki witryn i limit odtwarzania synchronizują się z kontem przeglądarki przez `storage.sync`.
+
+Zainstaluj Endlessly w [Chrome](https://chromewebstore.google.com/detail/endlessly-youtube-i-youtu/akdchfbnnblecnmhneogokjnkclgpind), [Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/endlessly-youtube-i-yout/monhoafaaipibnkigjfklfjpphaopmfb) lub [Firefoksie](https://addons.mozilla.org/pl/firefox/addon/endlessly-youtube/).
