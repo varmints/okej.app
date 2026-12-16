@@ -816,9 +816,6 @@ main:focus {
 aside a {
   color: var(--accent);
 }
-.crumbs span {
-  overflow-wrap: anywhere;
-}
 .entry {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
