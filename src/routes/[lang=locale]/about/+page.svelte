@@ -20,7 +20,9 @@
   <aside>
     <p>{m.contact.text}</p>
     {#if site.email}<a href="mailto:{site.email}">{site.email}</a>{/if}
-    <a href="/sitemap.xml">{m.footer.sitemap}</a>
+    <a href="/sitemap.xml" target="_blank" rel="noopener" title={m.site.newTab}>
+      {m.footer.sitemap}
+    </a>
   </aside>
 </div>
 <NotesSection {locale} notes={data.notes} total={data.noteCount} />

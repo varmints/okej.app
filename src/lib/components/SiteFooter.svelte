@@ -11,8 +11,17 @@
   <div class="wrap">
     <h2>{m.nav.contact}</h2>
     {#if site.email}<a href="mailto:{site.email}">{site.email}<Arrow /></a>{/if}
-    {#if site.github}<a href={site.github}>GitHub<Arrow /></a>{/if}
-    {#if site.instagram}<a href={site.instagram}>Instagram<Arrow /></a>{/if}
+    {#if site.github}<a href={site.github} target="_blank" rel="noopener" title={m.site.newTab}>
+        GitHub<Arrow />
+      </a>{/if}
+    {#if site.instagram}<a
+        href={site.instagram}
+        target="_blank"
+        rel="noopener"
+        title={m.site.newTab}
+      >
+        Instagram<Arrow />
+      </a>{/if}
     <a class="up" href="#top" aria-label={m.footer.top}><Arrow /></a>
   </div>
 </footer>

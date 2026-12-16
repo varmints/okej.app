@@ -1,10 +1,12 @@
 import { dev } from '$app/env';
-import { Marked } from 'marked';
+import { Marked, Renderer, type Tokens } from 'marked';
 import { parse as parseYaml } from 'yaml';
 import { projectDefinitions, type ProjectDefinition } from '#lib/content/projects';
 import type { Note, Page, Project } from '#lib/content/types';
 import { isLocale, locales, type Locale } from '#lib/i18n/locales';
+import { t } from '#lib/i18n/messages';
 import { alternates } from '#lib/i18n/routes';
+import { site } from '#lib/site';
 
 /* Markdown with YAML front matter: src/content/<kind>/<id>/<locale>.md. The files are read when
    the site is built; a missing file or field fails the build with the file's name. */
@@ -27,6 +29,25 @@ const pageFiles = import.meta.glob<string>('/src/content/pages/*/*.md', {
 const markdown = new Marked({ gfm: true });
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Full pages and their previews share the same Markdown links. */
+class ArticleRenderer extends Renderer {
+  constructor(private readonly locale: Locale) {
+    super();
+  }
+
+  /**
+   * @param token
+   * @returns Marked's original link with a new tab for external sites and XML documents.
+   */
+  override link(token: Tokens.Link): string {
+    const url = URL.parse(token.href, site.url);
+    if (!url || !['https:', 'http:'].includes(url.protocol)) return super.link(token);
+    if (url.origin === site.url && !url.pathname.endsWith('.xml')) return super.link(token);
+    const title = [token.title, t(this.locale).site.newTab].filter(Boolean).join(' · ');
+    return super.link({ ...token, title }).replace(/^<a /, '<a target="_blank" rel="noopener" ');
+  }
+}
 
 /** One Markdown file: its place, its front matter and its body as HTML. */
 interface Source {
@@ -70,7 +91,7 @@ function readSource(file: string, raw: string): Source {
     id,
     locale,
     data: data as Record<string, unknown>,
-    html: markdown.parse(body, { async: false }),
+    html: markdown.parse(body, { async: false, renderer: new ArticleRenderer(locale) }),
   };
 }
 

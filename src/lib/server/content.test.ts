@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { locales } from '#lib/i18n/locales';
+import { t } from '#lib/i18n/messages';
 import { href, parsePublicPath } from '#lib/i18n/routes';
 import { getNote, getNotes, getPage, getProjects, isCalendarDate } from './content';
 
@@ -48,6 +49,20 @@ describe('content', () => {
     }
     for (const text of ['2026-1-09', '09.12.2026', '2026-12-09T10:00', '']) {
       expect(isCalendarDate(text), text).toBe(false);
+    }
+  });
+
+  it('opens external links in a new tab and keeps project navigation in the current one', () => {
+    for (const locale of locales) {
+      const projects = getProjects(locale);
+      const synth = projects.find(project => project.id === 'kosmische');
+      const link = synth?.html.match(/<a [^>]*href="https:\/\/kosmische\.okej\.app\/"[^>]*>/)?.[0];
+      expect(link).toContain('target="_blank"');
+      expect(link).toContain('rel="noopener"');
+      expect(link).toContain(t(locale).site.newTab);
+      const about = getPage(locale, 'about').html;
+      expect(about).toContain(`<a href="${href(locale, 'projects', 'kosmische')}">`);
+      expect(about).toMatch(/<a [^>]*target="_blank"[^>]*href="\/(pl|en)\/rss\.xml"/);
     }
   });
 

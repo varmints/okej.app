@@ -21,7 +21,9 @@
     {:else}
       <h1>{m.nav.notes}</h1>
     {/if}
-    <a class="rss" href={href(locale, 'feed')}>RSS <Arrow /></a>
+    <a class="rss" href={href(locale, 'feed')} target="_blank" rel="noopener" title={m.site.newTab}>
+      RSS <Arrow />
+    </a>
   </div>
   <NotesList {notes} {locale} {home} />
   {#if total && total > notes.length}

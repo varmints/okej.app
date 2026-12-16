@@ -34,7 +34,9 @@
     {#if project.links.length}
       <div class="actions">
         {#each project.links as link (link.url)}
-          <a href={link.url}>{m.project.linkKinds[link.kind]}<Arrow /></a>
+          <a href={link.url} target="_blank" rel="noopener" title={m.site.newTab}>
+            {m.project.linkKinds[link.kind]}<Arrow />
+          </a>
         {/each}
       </div>
     {/if}
