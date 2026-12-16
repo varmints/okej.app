@@ -39,8 +39,6 @@ const en: Messages = {
     fullProject: 'Full project',
     fullNote: 'Note page',
   },
-  modules: { one: 'module', other: 'modules' },
-  noteCount: { one: 'note', other: 'notes' },
   projects: {
     title: 'Projects',
     view: 'Project view',
@@ -74,7 +72,6 @@ const en: Messages = {
   },
   contact: {
     id: 'contact',
-    title: 'Contact',
     text: 'Questions, bug reports and ideas for new features are welcome by e-mail. For a bug, please include the project, its version and your browser or system.',
   },
   error: {

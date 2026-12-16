@@ -1,6 +1,6 @@
 # okej.app
 
-SvelteKit 3 z adapterem Node, Svelte 5, Tailwind 4 i TypeScript. Strony są prerenderowane do
+SvelteKit 3 z adapterem Node, Svelte 5 i TypeScript. Strony są prerenderowane do
 statycznego HTML i działają bez JavaScriptu. Node obsługuje tylko 404, `/health` i kanały RSS.
 
 ## Wymagania

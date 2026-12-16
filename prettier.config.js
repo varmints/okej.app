@@ -9,9 +9,8 @@ const config = {
   bracketSpacing: true,
   arrowParens: 'avoid',
   endOfLine: 'lf',
-  plugins: ['prettier-plugin-svelte', 'prettier-plugin-tailwindcss'],
+  plugins: ['prettier-plugin-svelte'],
   overrides: [{ files: '*.svelte', options: { parser: 'svelte' } }],
-  tailwindStylesheet: './src/routes/layout.css',
 };
 
 export default config;

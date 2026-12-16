@@ -1,11 +1,3 @@
-import type { PluralForms } from '../format';
-
-/**
- * @param forms
- * @returns The forms, typed as PluralForms so that other languages may have other categories.
- */
-const plural = (forms: PluralForms): PluralForms => forms;
-
 /** Polish texts of the interface. They also define the shape every language follows. */
 const pl = {
   site: {
@@ -45,8 +37,6 @@ const pl = {
     fullProject: 'Strona projektu',
     fullNote: 'Strona notatki',
   },
-  modules: plural({ one: 'moduł', few: 'moduły', many: 'modułów', other: 'modułu' }),
-  noteCount: plural({ one: 'notatka', few: 'notatki', many: 'notatek', other: 'notatki' }),
   projects: {
     title: 'Projekty',
     view: 'Widok projektów',
@@ -81,7 +71,6 @@ const pl = {
   },
   contact: {
     id: 'kontakt',
-    title: 'Kontakt',
     text: 'Pytania, zgłoszenia błędów i pomysły na nowe funkcje przyjmuję mailem. Przy błędzie podaj nazwę projektu, jego wersję oraz przeglądarkę albo system.',
   },
   error: {
