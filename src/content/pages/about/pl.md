@@ -26,7 +26,7 @@ Zanim coś trafi do ludzi, przechodzi testy:
 
 Opisy projektów trzymają się tego, co działa dziś. Jeśli czegoś jeszcze nie ma, strona projektu mówi o tym wprost, jak w przypadku RAW Automation.
 
-## Notatki
+## Co jest w notatkach
 
 W [notatkach](/pl/notatki) opisuję pojedyncze rozwiązania z projektów: jak Endlessly podtrzymuje odtwarzanie, jak jeden kod daje trzy skórki, jak jeden silnik w C++ gra w czterech miejscach i jak Lightroom renderuje w tle. Każda notatka mówi, co robi kod, dlaczego tak i gdzie są jego granice. Nowe notatki trafiają też do [kanału RSS](/pl/rss.xml).
 

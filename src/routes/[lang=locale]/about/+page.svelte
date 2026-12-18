@@ -17,7 +17,7 @@
     <h1 class="title">{data.page.title}</h1>
     <Prose html={data.page.html} />
   </article>
-  <aside>
+  <aside aria-label={m.nav.contact}>
     <p>{m.contact.text}</p>
     {#if site.email}<a href="mailto:{site.email}">{site.email}</a>{/if}
     <a href="/sitemap.xml" target="_blank" rel="noopener">

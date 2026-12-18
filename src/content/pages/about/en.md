@@ -26,7 +26,7 @@ Before anything reaches people, it goes through tests:
 
 The project descriptions stick to what works today. When something isn’t built yet, the project’s page says so plainly, as the RAW Automation page does.
 
-## Notes
+## What the notes cover
 
 In the [notes](/en/notes) I describe single solutions from the projects: how Endlessly keeps playback going, how one codebase gets three skins, how one C++ engine plays in four places and how Lightroom renders in the background. Each note says what the code does, why it does it that way and where its limits are. New notes also go to the [RSS feed](/en/rss.xml).
 

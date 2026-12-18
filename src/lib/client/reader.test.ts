@@ -23,6 +23,7 @@ class FakeElement {
   before = vi.fn();
   focus = vi.fn();
   querySelector = (selector: string) => this.found[selector] ?? null;
+  querySelectorAll = (selector: string) => (this.found[selector] as unknown[] | undefined) ?? [];
   closest = (selector: string) => this.found[selector] ?? null;
 }
 class FakeLink extends FakeElement {

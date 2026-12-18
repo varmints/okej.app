@@ -66,6 +66,10 @@ async function loadPreview(dialog) {
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
     const prose = page.querySelector('main .prose');
     if (!prose) throw new Error('No article body');
+    // The preview's title is an h2, so the headings of the article sit one level below it.
+    for (const heading of prose.querySelectorAll('h2, h3, h4, h5')) {
+      heading.setAttribute('aria-level', String(Number(heading.tagName[1]) + 1));
+    }
     status.before(prose);
     // From now on only screen readers get the status.
     status.classList.add('quiet');
