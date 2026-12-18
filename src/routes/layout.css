@@ -463,7 +463,7 @@ footer a {
 footer .wrap {
   border: 0;
   align-items: center;
-  grid-template-columns: calc(25% - var(--gap) * 0.75) 1fr repeat(3, auto);
+  grid-template-columns: calc(25% - var(--gap) * 0.75) 1fr repeat(4, auto);
   font-size: clamp(1.25rem, 2vw, 2.25rem);
   padding: 2em 0;
 }
@@ -606,6 +606,18 @@ article code {
   .up {
     margin-left: 0;
   }
+  /* Four links don't fit beside the heading, so they go to a row of their own. */
+  footer .wrap {
+    grid-template-columns: 1fr repeat(3, auto);
+    row-gap: 0.4em;
+  }
+  footer h2 {
+    grid-column: 1/4;
+  }
+  .up {
+    grid-area: 1/4;
+    justify-self: end;
+  }
   .catalogue:not(:is(:has(#index:checked))) .projects {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, max(7rem, 34%)), 1fr));
   }
@@ -746,6 +758,9 @@ article code {
   }
   footer .wrap {
     gap: 8px;
+  }
+  footer h2 {
+    grid-column: 1;
   }
   .up {
     grid-area: 1/2;

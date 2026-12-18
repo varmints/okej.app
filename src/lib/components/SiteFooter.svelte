@@ -22,6 +22,9 @@
       >
         Instagram<Arrow />
       </a>{/if}
+    {#if site.linkedin}<a href={site.linkedin} target="_blank" rel="noopener" title={m.site.newTab}>
+        LinkedIn<Arrow />
+      </a>{/if}
     <a class="up" href="#top" aria-label={m.footer.top}><Arrow /></a>
   </div>
 </footer>

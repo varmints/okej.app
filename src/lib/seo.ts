@@ -69,7 +69,8 @@ export function serializeJsonLd(data: JsonLd | readonly JsonLd[]): string {
 
 /** @returns The person who publishes the site, or okej.app while site.authorName is empty. */
 export function publisher(): JsonLd {
-  const sameAs = site.github ? { sameAs: [site.github] } : {};
+  const profiles = [site.github, site.linkedin].filter(Boolean);
+  const sameAs = profiles.length ? { sameAs: profiles } : {};
   return site.authorName
     ? { '@type': 'Person', name: site.authorName, url: site.url, ...sameAs }
     : { '@type': 'Organization', name: site.name, url: site.url, ...sameAs };

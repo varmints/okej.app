@@ -14,6 +14,8 @@ export interface SiteConfig {
   github: string;
   /** Instagram profile URL shown in the contact section. */
   instagram: string;
+  /** LinkedIn profile URL. While it is empty, the site shows no LinkedIn link. */
+  linkedin: string;
 }
 
 export const site: SiteConfig = {
@@ -23,4 +25,5 @@ export const site: SiteConfig = {
   email: 'support@okej.app',
   github: 'https://github.com/varmints',
   instagram: 'https://www.instagram.com/foto.tfurca/',
+  linkedin: 'https://www.linkedin.com/in/kamil-morkisz/',
 };
