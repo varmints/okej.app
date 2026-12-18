@@ -27,6 +27,8 @@ describe('rss.xml', () => {
     }
     expect(xml).not.toContain('https://okej.app/en/');
     expect(xml).toContain('<content:encoded><![CDATA[<p>');
+    // The site hides this text with its styles; a feed reader would show it.
+    expect(xml).not.toContain('class="quiet"');
   });
 
   it('is made by the server, which sends its content type', () => {

@@ -7,7 +7,7 @@ const en: Messages = {
     description:
       'Projects I build and keep improving: the Endlessly and BeFox&Sleep browser extensions, the Kosmische synthesizer and Lightroom automation.',
     skipLink: 'Skip to content',
-    newTab: 'Opens in a new tab',
+    newTab: 'opens in a new tab',
   },
   palette: {
     names: ['Cobalt', 'Night', 'Solar', 'Sulphur'],

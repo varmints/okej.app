@@ -5,6 +5,7 @@
   import { href, sections } from '#lib/i18n/routes';
   import NotesList from './NotesList.svelte';
   import Arrow from './Arrow.svelte';
+  import NewTab from './NewTab.svelte';
   let {
     notes,
     locale,
@@ -21,8 +22,8 @@
     {:else}
       <h1>{m.nav.notes}</h1>
     {/if}
-    <a class="rss" href={href(locale, 'feed')} target="_blank" rel="noopener" title={m.site.newTab}>
-      RSS <Arrow />
+    <a class="rss" href={href(locale, 'feed')} target="_blank" rel="noopener">
+      RSS <Arrow /><NewTab {locale} />
     </a>
   </div>
   <NotesList {notes} {locale} {home} byYear={total === undefined} />

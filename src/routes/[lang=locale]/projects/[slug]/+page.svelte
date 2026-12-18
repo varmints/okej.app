@@ -2,6 +2,7 @@
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
   import Prose from '#lib/components/Prose.svelte';
   import Arrow from '#lib/components/Arrow.svelte';
+  import NewTab from '#lib/components/NewTab.svelte';
   import CoverArt from '#lib/components/CoverArt.svelte';
   import NotesList from '#lib/components/NotesList.svelte';
   import { t } from '#lib/i18n/messages';
@@ -34,8 +35,8 @@
     {#if project.links.length}
       <div class="actions">
         {#each project.links as link (link.url)}
-          <a href={link.url} target="_blank" rel="noopener" title={m.site.newTab}>
-            {m.project.linkKinds[link.kind]}<Arrow />
+          <a href={link.url} target="_blank" rel="noopener">
+            {m.project.linkKinds[link.kind]}<Arrow /><NewTab {locale} />
           </a>
         {/each}
       </div>

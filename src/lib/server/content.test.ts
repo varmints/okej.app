@@ -56,10 +56,12 @@ describe('content', () => {
     for (const locale of locales) {
       const projects = getProjects(locale);
       const synth = projects.find(project => project.id === 'kosmische');
-      const link = synth?.html.match(/<a [^>]*href="https:\/\/kosmische\.okej\.app\/"[^>]*>/)?.[0];
+      const link = synth?.html.match(
+        /<a [^>]*href="https:\/\/kosmische\.okej\.app\/".*?<\/a>/
+      )?.[0];
       expect(link).toContain('target="_blank"');
       expect(link).toContain('rel="noopener"');
-      expect(link).toContain(t(locale).site.newTab);
+      expect(link).toContain(`<span class="quiet"> (${t(locale).site.newTab})</span></a>`);
       const about = getPage(locale, 'about').html;
       expect(about).toContain(`<a href="${href(locale, 'projects', 'kosmische')}">`);
       expect(about).toMatch(/<a [^>]*target="_blank"[^>]*href="\/(pl|en)\/rss\.xml"/);

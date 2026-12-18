@@ -5,7 +5,7 @@ const pl = {
     description:
       'Projekty, które buduję i rozwijam: rozszerzenia przeglądarki Endlessly i BeFox&Sleep, syntezator Kosmische i automatyzacja Lightrooma.',
     skipLink: 'Przejdź do treści',
-    newTab: 'Otwiera się w nowej karcie',
+    newTab: 'otwiera się w nowej karcie',
   },
   palette: {
     names: ['Kobalt', 'Noc', 'Solar', 'Siarka'],

@@ -1,5 +1,6 @@
 <script lang="ts">
   import Breadcrumbs from '#lib/components/Breadcrumbs.svelte';
+  import NewTab from '#lib/components/NewTab.svelte';
   import Prose from '#lib/components/Prose.svelte';
   import NotesSection from '#lib/components/NotesSection.svelte';
   import { t } from '#lib/i18n/messages';
@@ -19,8 +20,8 @@
   <aside>
     <p>{m.contact.text}</p>
     {#if site.email}<a href="mailto:{site.email}">{site.email}</a>{/if}
-    <a href="/sitemap.xml" target="_blank" rel="noopener" title={m.site.newTab}>
-      {m.footer.sitemap}
+    <a href="/sitemap.xml" target="_blank" rel="noopener">
+      {m.footer.sitemap}<NewTab {locale} />
     </a>
   </aside>
 </div>

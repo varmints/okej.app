@@ -38,14 +38,18 @@ class ArticleRenderer extends Renderer {
 
   /**
    * @param token
-   * @returns Marked's original link with a new tab for external sites and XML documents.
+   * @returns Marked's original link with a new tab for external sites and XML documents. Its
+   *   name says so to screen readers, as NewTab.svelte does.
    */
   override link(token: Tokens.Link): string {
     const url = URL.parse(token.href, site.url);
     if (!url || !['https:', 'http:'].includes(url.protocol)) return super.link(token);
     if (url.origin === site.url && !url.pathname.endsWith('.xml')) return super.link(token);
-    const title = [token.title, t(this.locale).site.newTab].filter(Boolean).join(' · ');
-    return super.link({ ...token, title }).replace(/^<a /, '<a target="_blank" rel="noopener" ');
+    const hint = `<span class="quiet"> (${t(this.locale).site.newTab})</span>`;
+    return super
+      .link(token)
+      .replace(/^<a /, '<a target="_blank" rel="noopener" ')
+      .replace(/<\/a>$/, `${hint}</a>`);
   }
 }
 

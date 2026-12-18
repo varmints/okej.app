@@ -7,6 +7,15 @@ import { getNotes } from '#lib/server/content';
 import { cdata, escapeXml } from '#lib/xml';
 import type { RequestHandler } from './$types';
 
+/**
+ * @param html
+ * @returns The HTML without the text meant only for screen readers on the site, such as the hint
+ *   that a link opens a new tab: a feed reader has no styles to hide it and opens links its own way.
+ */
+function withoutQuietText(html: string): string {
+  return html.replace(/<span class="quiet">[^<]*<\/span>/g, '');
+}
+
 // Made by the Node server on request, not prerendered: Node sends a prerendered .xml file as
 // text/xml, while feed readers and validators expect application/rss+xml. The feed changes only
 // with a new build, so the build's name is its ETag, and a reader that has it gets a 304.
@@ -41,7 +50,7 @@ function feed(locale: Locale): string {
       `<guid isPermaLink="true">${url}</guid>`,
       `<pubDate>${rssDate(note.date)}</pubDate>`,
       `<description>${escapeXml(note.description)}</description>`,
-      `<content:encoded>${cdata(note.html)}</content:encoded>`,
+      `<content:encoded>${cdata(withoutQuietText(note.html))}</content:encoded>`,
       '</item>',
     ].join('');
   });
