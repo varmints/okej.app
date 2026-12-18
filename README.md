@@ -44,6 +44,11 @@ npm run dev
 - **Notatki:** `src/content/notes/<id>/pl.md` i `en.md`; notatka może mieć jedną wersję językową.
   Pola: `title`, `slug`, `description`, `date` (RRRR-MM-DD) oraz opcjonalnie `updated`, `project`
   (id projektu) i `draft: true` – szkic widać tylko w `npm run dev`.
+- **Nowa notatka co dwa tygodnie,** w środę (kolejne terminy: 30.12.2026, 13.01.2027, …). Temat
+  bierze się z historii gita projektów z katalogu (`git log --since=<data poprzedniej notatki>`
+  w ich repozytoriach): jedna notatka opisuje jedną większą nowość albo kilka zmian tego samego
+  projektu, z datą z dnia publikacji. Notatkę napisaną wcześniej zostawia się z `draft: true`
+  i datą swojego terminu, a w dniu publikacji usuwa się `draft` i wdraża stronę.
 - **O mnie:** `src/content/pages/about/pl.md` i `en.md`.
 - **Dane strony:** `src/lib/site.ts` (autor, e-mail, GitHub, Instagram). Puste pola są ukrywane.
 - Budowanie przerywa się na nieznanym polu, złej dacie, brakującej wersji projektu albo powtórzonym
