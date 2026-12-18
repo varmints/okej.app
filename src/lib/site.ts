@@ -21,7 +21,7 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   name: 'okej.app',
   url: 'https://okej.app',
-  authorName: '',
+  authorName: 'Kamil Morkisz',
   email: 'support@okej.app',
   github: 'https://github.com/varmints',
   instagram: 'https://www.instagram.com/foto.tfurca/',
