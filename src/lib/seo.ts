@@ -67,19 +67,37 @@ export function serializeJsonLd(data: JsonLd | readonly JsonLd[]): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
 
-/** @returns The person who publishes the site, or okej.app while site.authorName is empty. */
-export function publisher(): JsonLd {
+/**
+ * @param locale Language of the page; the person's url is the about page in that language.
+ * @returns The person who publishes the site, or okej.app while site.authorName is empty. Every
+ *   language version names the same node, so its `@id` does not depend on the language.
+ */
+export function publisher(locale: Locale): JsonLd {
   const profiles = [site.github, site.linkedin].filter(Boolean);
   const sameAs = profiles.length ? { sameAs: profiles } : {};
   return site.authorName
-    ? { '@type': 'Person', name: site.authorName, url: site.url, ...sameAs }
-    : { '@type': 'Organization', name: site.name, url: site.url, ...sameAs };
+    ? {
+        '@type': 'Person',
+        '@id': `${site.url}/#author`,
+        name: site.authorName,
+        url: absoluteUrl(href(locale, 'about')),
+        ...sameAs,
+      }
+    : {
+        '@type': 'Organization',
+        '@id': `${site.url}/#publisher`,
+        name: site.name,
+        url: `${site.url}/`,
+        ...sameAs,
+      };
 }
 
 /**
  * @param locale
  * @param description
- * @returns WebSite data for a home page; it gives search results the site's name.
+ * @returns WebSite data for a home page; it gives search results the site's name. Google reads it
+ *   only on okej.app/, the home page of the domain, and asks for the same data on the home
+ *   pages of the language versions.
  */
 export function websiteJsonLd(locale: Locale, description: string): JsonLd {
   return {
@@ -89,7 +107,7 @@ export function websiteJsonLd(locale: Locale, description: string): JsonLd {
     url: `${site.url}/`,
     inLanguage: localeInfo[locale].tag,
     description,
-    publisher: publisher(),
+    publisher: publisher(locale),
   };
 }
 
@@ -138,8 +156,8 @@ export function articleJsonLd(article: ArticleFacts): JsonLd {
     datePublished: article.published,
     dateModified: article.modified ?? article.published,
     ...(article.image ? { image: absoluteUrl(article.image) } : {}),
-    author: publisher(),
-    publisher: publisher(),
+    author: publisher(article.locale),
+    publisher: publisher(article.locale),
     isPartOf: { '@type': 'WebSite', name: site.name, url: `${site.url}/` },
   };
 }
