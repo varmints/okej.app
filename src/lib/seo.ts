@@ -112,6 +112,23 @@ export function websiteJsonLd(locale: Locale, description: string): JsonLd {
 }
 
 /**
+ * @param locale
+ * @param path Public path of the about page.
+ * @returns ProfilePage data for the about page, whose main entity is the author; null while
+ *   site.authorName is empty and the site names no one.
+ */
+export function profilePageJsonLd(locale: Locale, path: string): JsonLd | null {
+  if (!site.authorName) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: absoluteUrl(path),
+    inLanguage: localeInfo[locale].tag,
+    mainEntity: publisher(locale),
+  };
+}
+
+/**
  * @param crumbs The trail from the home page to the current page.
  * @returns BreadcrumbList data.
  */
