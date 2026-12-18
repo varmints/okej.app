@@ -1,9 +1,11 @@
 ---
 title: About
-description: What I build, how I work – one job per project and tests before every release – and what this site runs on.
+description: Who I am, what I build and how I work – one job per project and tests before every release – and how to start working with me.
 ---
 
-I build small tools and instruments: browser extensions in Svelte, a synthesizer in C++ and Flutter, and photo automation in Python. The projects differ, but they follow the same rules: each one does one thing, and it goes through tests before it reaches anyone.
+I’m Kamil Morkisz, and I build small tools and instruments. I pick the technology to fit the goal, not the other way round: the browser extensions are written in Svelte, the synthesizer in C++ and Flutter, and the photo automation in Python. The next project may need something else entirely, and that’s fine with me. They all follow the same rules: each one does one thing, and it goes through tests before it reaches anyone.
+
+I’m happy to join a new project or start working together. If you have an idea or a problem to solve, [write to me](mailto:support@okej.app).
 
 ## Projects
 

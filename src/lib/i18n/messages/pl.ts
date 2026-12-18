@@ -29,7 +29,7 @@ const pl = {
     title: 'Narzędzia i instrumenty',
     lede: 'Tworzę rozszerzenia przeglądarki, syntezator i narzędzia do obróbki zdjęć.',
     aboutText:
-      'Buduję małe narzędzia. Każde robi jedną rzecz. Rozszerzenia piszę w Svelte, nad dźwiękiem pracuję w C++ i Flutterze, a przy zdjęciach pomaga mi Python. W notatkach pokazuję, jak te narzędzia działają od środka.',
+      'Buduję małe narzędzia, z których każde robi jedną rzecz. Technologię dobieram do celu: rozszerzenia powstały w Svelte, dźwięk w C++ i Flutterze, a automatyzacja zdjęć w Pythonie. Chętnie podejmę się nowego projektu albo współpracy. W notatkach pokazuję, jak te narzędzia działają od środka.',
     close: 'Zamknij',
     loading: 'Wczytywanie…',
     loaded: 'Wczytano.',

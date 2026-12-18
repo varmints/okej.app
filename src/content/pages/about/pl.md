@@ -1,9 +1,11 @@
 ---
 title: O mnie
-description: Co buduję, jak pracuję – jedna rzecz na projekt i testy przed każdym wydaniem – i na czym działa ta strona.
+description: Kim jestem, co buduję i jak pracuję – jedna rzecz na projekt i testy przed każdym wydaniem – oraz jak zacząć ze mną współpracę.
 ---
 
-Buduję małe narzędzia i instrumenty: rozszerzenia przeglądarki w Svelte, syntezator w C++ i Flutterze oraz automatyzację zdjęć w Pythonie. Projekty są różne, ale łączą je te same zasady: każdy robi jedną rzecz, a zanim trafi do ludzi, przechodzi testy.
+Nazywam się Kamil Morkisz i buduję małe narzędzia oraz instrumenty. Technologię dobieram do celu, a nie odwrotnie: rozszerzenia przeglądarki powstały w Svelte, syntezator w C++ i Flutterze, a automatyzacja zdjęć w Pythonie. Następny projekt może wymagać czegoś zupełnie innego i to mi nie przeszkadza. Łączą je te same zasady: każdy robi jedną rzecz, a zanim trafi do ludzi, przechodzi testy.
+
+Chętnie dołączę do nowego projektu albo zacznę współpracę. Jeśli masz pomysł lub problem do rozwiązania, [napisz do mnie](mailto:support@okej.app).
 
 ## Projekty
 

@@ -14,7 +14,6 @@
 <div class="entry">
   <article>
     <h1 class="title">{data.page.title}</h1>
-    {#if site.authorName}<p>{site.authorName}</p>{/if}
     <Prose html={data.page.html} />
   </article>
   <aside>

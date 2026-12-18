@@ -31,7 +31,7 @@ const en: Messages = {
     title: 'Digital tools & instruments',
     lede: 'I build browser extensions, a synthesizer and tools for editing photographs.',
     aboutText:
-      'I build small tools that each do one thing. I use Svelte for browser extensions, C++ and Flutter for sound, and Python for photography. In my notes I explain how these tools work.',
+      'I build small tools that each do one thing. I pick the technology to fit the goal: Svelte for the browser extensions, C++ and Flutter for sound, Python for photography. I’m happy to take on new projects and collaborations. In my notes I explain how these tools work.',
     close: 'Close',
     loading: 'Loading…',
     loaded: 'Loaded.',
