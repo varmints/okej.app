@@ -67,6 +67,9 @@ const pl = {
     updated: 'Zaktualizowano',
     project: 'Projekt',
     all: 'Wszystkie notatki',
+    siblings: 'Inne notatki',
+    older: 'Starsza',
+    newer: 'Nowsza',
     feedTitle: 'okej.app · Notatki',
   },
   contact: {

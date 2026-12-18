@@ -9,13 +9,26 @@
     notes,
     locale,
     home = false,
-  }: { notes: readonly NoteCard[]; locale: Locale; home?: boolean } = $props();
+    byYear = false,
+  }: { notes: readonly NoteCard[]; locale: Locale; home?: boolean; byYear?: boolean } = $props();
+
+  /* The notes come newest first, so the years do too. */
+  const years = $derived.by(() => {
+    const groups: [year: string, notes: NoteCard[]][] = [];
+    for (const note of notes) {
+      const year = note.date.slice(0, 4);
+      const last = groups.at(-1);
+      if (last?.[0] === year) last[1].push(note);
+      else groups.push([year, [note]]);
+    }
+    return groups;
+  });
 </script>
 
-{#if notes.length}
+{#snippet list(items: readonly NoteCard[])}
   <!-- The role keeps the list in VoiceOver, which skips lists without markers. -->
   <ol class="journal" role="list">
-    {#each notes as note (note.id)}
+    {#each items as note (note.id)}
       <li>
         <a
           class="row"
@@ -28,6 +41,17 @@
       </li>
     {/each}
   </ol>
-{:else}
+{/snippet}
+
+{#if !notes.length}
   <p>{t(locale).notes.empty}</p>
+{:else if byYear}
+  {#each years as [year, items] (year)}
+    <section class="year" aria-labelledby="year-{year}">
+      <h2 id="year-{year}">{year}</h2>
+      {@render list(items)}
+    </section>
+  {/each}
+{:else}
+  {@render list(notes)}
 {/if}

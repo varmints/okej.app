@@ -30,6 +30,23 @@
   <article>
     <h1 class="title">{data.note.title}</h1>
     <Prose html={data.note.html} />
+    {#if data.newer || data.older}
+      <nav class="siblings" aria-label={m.notes.siblings}>
+        <!-- In the order of the list of notes: the newer one first. -->
+        <ul class="journal" role="list">
+          {#each [{ note: data.newer, label: m.notes.newer }, { note: data.older, label: m.notes.older }] as { note, label } (label)}
+            {#if note}
+              <li>
+                <a class="row" href={href(locale, 'notes', note.slug)}>
+                  <span class="label">{label}</span>
+                  <span class="name">{note.title}</span><Arrow class="arrow" />
+                </a>
+              </li>
+            {/if}
+          {/each}
+        </ul>
+      </nav>
+    {/if}
     <a class="more" href={href(locale, 'notes')}>{m.notes.all}<Arrow /></a>
   </article>
 </div>

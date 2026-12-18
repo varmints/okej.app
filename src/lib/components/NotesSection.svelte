@@ -25,7 +25,7 @@
       RSS <Arrow />
     </a>
   </div>
-  <NotesList {notes} {locale} {home} />
+  <NotesList {notes} {locale} {home} byYear={total === undefined} />
   {#if total && total > notes.length}
     <a class="more" href={href(locale, 'notes')}>
       {m.notes.all}<Arrow />

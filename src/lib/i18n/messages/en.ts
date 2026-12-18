@@ -68,6 +68,9 @@ const en: Messages = {
     updated: 'Updated',
     project: 'Project',
     all: 'All notes',
+    siblings: 'More notes',
+    older: 'Older',
+    newer: 'Newer',
     feedTitle: 'okej.app · Notes',
   },
   contact: {

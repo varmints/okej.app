@@ -2,7 +2,7 @@ import { error } from '@sveltejs/kit';
 import { t } from '#lib/i18n/messages';
 import { href } from '#lib/i18n/routes';
 import { articleJsonLd, breadcrumbJsonLd, homeCrumb, type Crumb, type PageMeta } from '#lib/seo';
-import { getNote, getProject } from '#lib/server/content';
+import { getNote, getNotes, getProject } from '#lib/server/content';
 import { pageImage } from '#lib/server/og/cards';
 import type { PageServerLoad } from './$types';
 
@@ -13,6 +13,12 @@ export const load: PageServerLoad = ({ params }) => {
 
   const m = t(locale);
   const path = href(locale, 'notes', note.slug);
+  // The notes come newest first.
+  const notes = getNotes(locale);
+  const index = notes.indexOf(note);
+  const link = ({ slug, title }: { slug: string; title: string }) => ({ slug, title });
+  const newer = index > 0 ? link(notes[index - 1]) : undefined;
+  const older = index < notes.length - 1 ? link(notes[index + 1]) : undefined;
   const crumbs: Crumb[] = [
     homeCrumb(locale),
     { name: m.notes.title, path: href(locale, 'notes') },
@@ -32,6 +38,8 @@ export const load: PageServerLoad = ({ params }) => {
   return {
     note,
     project: note.project ? getProject(locale, note.project) : undefined,
+    older,
+    newer,
     crumbs,
     meta: {
       ...article,
