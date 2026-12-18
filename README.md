@@ -142,14 +142,16 @@ Skrypt `scripts/deploy.ps1`:
 3. wysyła paczkę razem ze skryptem `scripts/deploy-remote.sh` i uruchamia go w jednej sesji SSH.
    Skrypt idzie jako plik, bo długą komendę niektóre wersje ssh ucinają (ta z Gita po 8 KiB). Ten
    skrypt sprawdza sumę SHA-256, rozpakowuje wydanie do jego własnego folderu `releases/<wydanie>`,
-   dokłada pliki z `build/client/_app/immutable` do `public/`, wpisuje nazwę wydania do
+   przenosi do `public/` pliki z `_app/immutable` wydania, które działało do tej pory, a usuwa
+   stamtąd pliki nowego wydania, wpisuje nazwę wydania do
    `current-release` i restartuje stronę (`devil www restart`). Gdy restart się nie uda,
    `current-release` wraca do poprzedniego wydania,
 4. czeka, aż `/health` poda numer nowego builda,
 5. sprawdza, czy strony każdego rodzaju (`/`, `/pl`, `/en`, sekcję, projekt, „O mnie”), RSS,
    `/sitemap.xml`, `/robots.txt`, obrazek podglądu (`/og/pl.png`), `/favicon.svg` i arkusz stylów
    strony `/pl` odpowiadają 200 bez przekierowania, a nieistniejąca strona – 404; kanał RSS musi
-   mieć typ `application/rss+xml`.
+   mieć typ `application/rss+xml`, a arkusz stylów nagłówek `Cache-Control` z `immutable` (czyli
+   podaje go Node, nie nginx).
 
 Nieudane połączenie SSH skrypt ponawia do trzech razy. Paczka zostaje na serwerze, dopóki jej
 wydanie nie działa, więc ponowiona aktywacja kończy to, czego nie skończyła pierwsza, a gdy
@@ -170,10 +172,13 @@ W folderze `public_nodejs`:
   przy starcie rozmiary plików, a podmienione pliki wysyłałby ucięte),
 - `app.js`, `package.json` – start Passengera (`scripts/passenger-app.cjs`),
 - `public/` – pliki, które nginx serwuje bez Node: zahaszowane pliki z `_app/immutable` zachowanych
-  wydań, dzięki czemu strona wysłana tuż przed restartem dalej znajduje style i fonty. Resztę (np.
-  `favicon.svg`) podaje Node z folderu wydania. Stron HTML nie ma w `public/`: nginx przekierowuje
-  `/pl` na `/pl/`, gdy istnieje folder `public/pl`, a strona przekierowuje z powrotem – powstaje
-  pętla,
+  wydań, które już nie działają, dzięki czemu strona wysłana tuż przed restartem dalej znajduje
+  style i fonty. Działające wydanie podaje swoje pliki samo, przez Node: skompresowane (Brotli lub
+  gzip) i z `Cache-Control: public,max-age=31536000,immutable`. nginx wysłałby je bez kompresji
+  i bez tego nagłówka, a small.pl nie ma opcji, która by go dodała (`cache` to pamięć podręczna
+  odpowiedzi po stronie serwera). Resztę (np. `favicon.svg`) też podaje Node z folderu wydania.
+  Stron HTML nie ma w `public/`: nginx przekierowuje `/pl` na `/pl/`, gdy istnieje folder
+  `public/pl`, a strona przekierowuje z powrotem – powstaje pętla,
 - `.deploy.lock` – blokada aktywacji, `.deploy.active` – nazwa ostatniego wydania, którego restart
   się udał.
 

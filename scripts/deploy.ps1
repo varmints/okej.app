@@ -197,9 +197,14 @@ try {
       if ($href) { $style = [Uri]::new([Uri]"$publicUrl$path", $href).AbsolutePath }
     }
   }
-  # nginx serves the hashed client files from public/: the styles of /pl must be there.
+  # The running release serves its own hashed client files through Node, which marks them
+  # immutable; a copy left in public/ would go out from nginx without that header or compression.
   if (!$style) { throw "$publicUrl/pl links no stylesheet from /_app/immutable. $rollbackHint" }
-  Assert-Page $style 200 'text/css' | Out-Null
+  $response = Assert-Page $style 200 'text/css'
+  $cache = "$($response.Headers['Cache-Control'])"
+  if ($cache -notmatch 'immutable') {
+    throw "$publicUrl$style is sent with Cache-Control '$cache' instead of immutable: nginx serves it from public/. $rollbackHint"
+  }
   Write-Host "Deployment complete: $publicUrl runs build $build."
 } finally {
   $lock.Dispose()

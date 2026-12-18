@@ -6,7 +6,8 @@
 #   releases/<release>/   app.js, package.json and build/ of one release, never changed once there
 #   current-release       the name of the release app.js starts
 #   app.js, package.json  the loader Passenger starts (scripts/passenger-app.cjs)
-#   public/               what nginx serves without Node: the hashed client files of kept releases
+#   public/               what nginx serves without Node: the hashed client files of the kept
+#                         releases that no longer run
 #   .deploy-<release>.*   an upload, this script, and what its activation needs to undo itself
 #   .deploy.lock          locked while an activation runs
 #   .deploy.active        the last release whose restart went through
@@ -137,15 +138,26 @@ if [ ! -d "releases/$release" ]; then
   mv "$part" "releases/$release"
 fi
 
-# nginx serves the hashed client files without Node. Those of the new release join those of the
-# kept ones, so a page sent just before the restart still finds its styles and fonts. Each file is
-# copied under another name and renamed: nginx never sends half of one.
+# The running release serves its own hashed client files through Node, compressed and with a
+# cache lifetime of a year; nginx would send them without either, and small.pl offers no option to
+# set those headers on public/. nginx answers from public/ first, so it holds only the files of the
+# releases that no longer run: a page sent just before the restart still finds its styles and
+# fonts there. The release live until now joins them before the restart; each file is copied under
+# another name and renamed, so nginx never sends half of one.
+if [ -n "$live" ] && [ "$live" != "$release" ] && [ -d "releases/$live/build/client/_app/immutable" ]; then
+  before=releases/$live/build/client
+  (cd "$before" && find _app/immutable -type f) | while IFS= read -r file; do
+    if [ -f "public/$file" ] && cmp -s "$before/$file" "public/$file"; then continue; fi
+    mkdir -p "public/${file%/*}"
+    cp "$before/$file" "public/$file.part"
+    mv -f "public/$file.part" "public/$file"
+  done
+fi
+# The files of the new release leave public/. Until the restart the release live until now serves
+# those of the same name itself: a hashed name stands for the same content in every release.
 client=releases/$release/build/client
 (cd "$client" && find _app/immutable -type f) | while IFS= read -r file; do
-  if [ -f "public/$file" ] && cmp -s "$client/$file" "public/$file"; then continue; fi
-  mkdir -p "public/${file%/*}"
-  cp "$client/$file" "public/$file.part"
-  mv -f "public/$file.part" "public/$file"
+  rm -f "public/$file"
 done
 if [ -z "$active" ]; then
   # Every other client file (favicon.svg) comes from the running release; the copies the layout
