@@ -341,10 +341,6 @@ h2 {
   place-items: center;
   width: 44px;
   height: 44px;
-  color: var(--accent);
-}
-.rotation button:hover {
-  background: var(--stock);
 }
 .rotation svg {
   width: 1.5rem;
@@ -606,6 +602,10 @@ article code {
   background: var(--stock);
 }
 @media (hover: hover) {
+  .rotation button:hover {
+    color: var(--accent);
+    background: var(--stock);
+  }
   .row:hover .name,
   .row:hover .arrow,
   .view label:hover,
