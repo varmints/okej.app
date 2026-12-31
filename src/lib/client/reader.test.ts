@@ -33,6 +33,10 @@ class FakeLink extends FakeElement {
 class FakeInput extends FakeElement {
   checked = false;
 }
+class FakeTrack extends FakeElement {
+  getAttribute = (name: string) => (name === 'data-first' ? this.dataset.first : null);
+  dispatchEvent = vi.fn();
+}
 class FakeDialog extends FakeElement {
   open = false;
   scrollTop = 0;
@@ -90,6 +94,7 @@ function openCatalogue(tab: Tab, fetch: (url: string, options: object) => Promis
     '.title': { textContent: 'Kosmische' },
   };
   const index = new FakeInput();
+  const track = new FakeTrack();
 
   const document = {
     title: 'okej.app',
@@ -97,7 +102,7 @@ function openCatalogue(tab: Tab, fetch: (url: string, options: object) => Promis
     getElementById: (id: string) => ({ [dialog.id]: dialog, index })[id] ?? null,
     querySelectorAll: () => [dialog],
     querySelector: (selector: string) =>
-      selector === '#index:checked' ? (index.checked ? index : null) : null,
+      ({ '.projects': track, '#index:checked': index.checked ? index : null })[selector] ?? null,
   };
   const window = { scrollY: 0, addEventListener, setTimeout, scrollTo: vi.fn() };
   runInNewContext(source, {
@@ -106,6 +111,7 @@ function openCatalogue(tab: Tab, fetch: (url: string, options: object) => Promis
     fetch,
     clearTimeout,
     AbortSignal,
+    Event,
     requestAnimationFrame: (callback: () => void) => callback(),
     location: { origin: 'https://okej.app' },
     history: {
@@ -137,6 +143,7 @@ function openCatalogue(tab: Tab, fetch: (url: string, options: object) => Promis
     dialog,
     status,
     index,
+    track,
     go,
     fire,
     press: () => fire('pointerdown', mouse),
@@ -213,6 +220,20 @@ describe('previews of the catalogue', () => {
     const anew = openCatalogue(tab, answer);
     expect(anew.window.scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 700, behavior: 'instant' });
     expect(anew.index.checked).toBe(true);
+  });
+
+  it('restore the first cover, even when the preview opened on a different project', () => {
+    const tab = new Tab();
+    const page = openCatalogue(tab, answer);
+    page.track.dataset.first = 'endlessly';
+    page.click();
+    expect(tab.current().path).toBe('/pl/projekty/kosmische');
+    tab.at = 0;
+    const anew = openCatalogue(tab, answer);
+    expect(anew.track.dataset.first).toBe('endlessly');
+    expect(anew.track.dispatchEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ type: 'restore' })
+    );
   });
 });
 

@@ -319,6 +319,65 @@ h2 {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, max(11rem, 20%)), 1fr));
   gap: 36px var(--gap);
 }
+.catalogue {
+  --covers: 4;
+}
+.rotation,
+.autoplay:not(.paused) .play,
+.autoplay.paused .pause {
+  display: none;
+}
+.carousel .rotation {
+  display: flex;
+  align-items: center;
+  margin-left: calc(2 * var(--u));
+  gap: 4px;
+}
+.carousel .view {
+  margin-left: auto;
+}
+.rotation button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--accent);
+}
+.rotation button:hover {
+  background: var(--stock);
+}
+.rotation svg {
+  width: 1.5rem;
+}
+.rotation .autoplay svg {
+  width: 1.125rem;
+}
+.previous svg {
+  rotate: -135deg;
+}
+.next svg {
+  rotate: 45deg;
+}
+.position {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1rem, 1.3vw, 1.375rem);
+}
+/* Leave room for the focus outline on all four sides of the window. */
+.carousel .project-window {
+  overflow: clip;
+  margin: -6px;
+  padding: 6px;
+  touch-action: pan-y pinch-zoom;
+}
+.catalogue.carousel:not(:has(#index:checked)) .projects {
+  grid-template-columns: repeat(var(--covers), minmax(0, 1fr));
+  column-gap: var(--gap);
+}
+/* The links keep their layout box when one moves from the start to the end of the row. */
+.carousel .projects .row {
+  grid-area: 1/1;
+  transform: translateX(calc(var(--slot) * (100% + var(--gap))));
+}
 .row {
   text-align: left;
   width: 100%;
@@ -606,6 +665,39 @@ article code {
     }
   }
 }
+@media (max-width: 1000px), (max-width: 54rem) {
+  .catalogue {
+    --covers: 2;
+  }
+  .catalogue.carousel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding-top: calc(3.1 * var(--u));
+  }
+  .carousel .headline {
+    display: contents;
+  }
+  .carousel .project-window {
+    grid-column: 1/-1;
+    margin-top: calc(1.6 * var(--u) - 6px);
+  }
+  .carousel .rotation {
+    grid-area: 3/1/4/-1;
+    margin: 8px 0 0;
+  }
+  .rotation::before {
+    content: '';
+    height: 1px;
+    background: currentColor;
+    flex: 1;
+    order: -1;
+    margin: 0 12px;
+  }
+  .rotation .position {
+    order: -2;
+  }
+}
 @media (max-width: 1000px) {
   .up {
     margin-left: 0;
@@ -698,6 +790,13 @@ article code {
   .catalogue:not(:is(:has(#index:checked))) .projects {
     gap: 28px 14px;
   }
+  .catalogue.carousel {
+    --gap: 14px;
+    padding-top: 8vw;
+  }
+  .carousel .project-window {
+    margin-top: calc(5vw - 6px);
+  }
   .glyph {
     margin-bottom: 12px;
   }
@@ -768,6 +867,11 @@ article code {
   }
   .up {
     grid-area: 1/2;
+  }
+}
+@media (max-width: 22rem) {
+  .catalogue {
+    --covers: 1;
   }
 }
 @media (max-width: 385px) {

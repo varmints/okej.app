@@ -19,6 +19,24 @@
   <div class="headline">
     {#if home}
       <h2><a href={href(locale, 'projects')}>{m.nav.projects}</a></h2>
+      <div class="rotation" role="group" aria-label={m.projects.title}>
+        <button
+          type="button"
+          class="autoplay"
+          data-play={m.projects.play}
+          data-pause={m.projects.pause}
+          aria-label={m.projects.pause}
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M5 3h5v18H5zm9 0h5v18h-5z" />
+            <path class="play" d="M5 2l16 10L5 22z" />
+          </svg>
+        </button>
+        <button type="button" class="previous" aria-label={m.projects.previous}><Arrow /></button>
+        <span class="position" aria-hidden="true"></span>
+        <span class="quiet" aria-live="polite"></span>
+        <button type="button" class="next" aria-label={m.projects.next}><Arrow /></button>
+      </div>
     {:else}
       <h1>
         {m.nav.projects}
@@ -41,23 +59,25 @@
       </label>
     </div>
   </div>
-  <div class="projects">
-    {#each projects as project, i (project.id)}
-      <a
-        class="row"
-        data-id={project.id}
-        href={href(locale, 'projects', project.slug)}
-        data-preview={home ? 'project-' + project.id : undefined}
-      >
-        <span class="num">{twoDigits(i + 1)}</span>
-        <svg aria-hidden="true" class="glyph" viewBox="0 0 400 400">
-          <use href="#cover-{project.id}" />
-        </svg>
-        <span class="name">{project.name}</span>
-        <span class="kind">{project.category}</span>
-        <span class="platform">{project.platforms.join(', ')}</span>
-        <Arrow class="arrow" />
-      </a>
-    {/each}
+  <div class="project-window">
+    <div class="projects">
+      {#each projects as project, i (project.id)}
+        <a
+          class="row"
+          data-id={project.id}
+          href={href(locale, 'projects', project.slug)}
+          data-preview={home ? 'project-' + project.id : undefined}
+        >
+          <span class="num">{twoDigits(i + 1)}</span>
+          <svg aria-hidden="true" class="glyph" viewBox="0 0 400 400">
+            <use href="#cover-{project.id}" />
+          </svg>
+          <span class="name">{project.name}</span>
+          <span class="kind">{project.category}</span>
+          <span class="platform">{project.platforms.join(', ')}</span>
+          <Arrow class="arrow" />
+        </a>
+      {/each}
+    </div>
   </div>
 </section>

@@ -70,8 +70,12 @@ npm run dev
   Space Grotesk. Rozmiary tekstu są w `rem`, żeby rosły z tekstem ustawionym w przeglądarce.
   Pliki z Fontsource są serwowane z okej.app. Hook w `src/hooks.server.ts` ładuje
   z wyprzedzeniem podstawowe łacińskie zestawy obu krojów.
-- `Catalogue.svelte` pokazuje cztery okładki w rzędzie, do 1000 px dwie. Okładki i indeks
-  przełącza się przyciskami radiowymi i CSS. Animacje respektują `prefers-reduced-motion`.
+- Na stronie głównej `src/lib/client/carousel.js` przesuwa okładki o jeden projekt co 6 sekund.
+  Widać cztery okładki, do 1000 px dwie, a na najwęższych ekranach jedną. Strzałki i gest
+  przesunięcia działają w pętli. Najechanie myszą tymczasowo zatrzymuje ruch. Po ręcznej zmianie,
+  wejściu klawiaturą lub przy `prefers-reduced-motion` przewijanie można włączyć przyciskiem.
+  Pełny katalog i strona bez JavaScriptu zachowują siatkę. Przełącznik okładek i indeksu
+  w `Catalogue.svelte` działa przez przyciski radiowe i CSS.
 - Na stronie głównej zwykłe kliknięcie projektu lub notatki otwiera okno z treścią
   (`Preview.svelte` i `src/lib/client/reader.js`). Podgląd pobiera tekst z pełnej strony
   przy pierwszym otwarciu (myszą już przy naciśnięciu przycisku) i pokazuje jej adres w pasku

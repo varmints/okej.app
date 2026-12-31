@@ -42,6 +42,10 @@ const pl = {
     view: 'Widok projektów',
     covers: 'Okładki',
     index: 'Indeks',
+    previous: 'Poprzedni projekt',
+    next: 'Następny projekt',
+    pause: 'Wstrzymaj przewijanie projektów',
+    play: 'Włącz automatyczne przewijanie projektów',
     description:
       'Rozszerzenia przeglądarki, syntezator, gra dla dwóch osób i automatyzacja Lightrooma, które buduję i rozwijam. Każdy projekt ma opis, listę platform i notatki.',
   },

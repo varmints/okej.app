@@ -29,7 +29,7 @@ function onBackdrop(event) {
   );
 }
 
-/** @typedef {{preview?: string, catalogue?: {y: number, index: boolean}}} ReaderEntry */
+/** @typedef {{preview?: string, catalogue?: {y: number, index: boolean, first?: string}}} ReaderEntry */
 
 /** @returns {ReaderEntry} */
 function entry() {
@@ -97,7 +97,8 @@ function previewLink(event) {
 /** Keep the place in the catalogue in its history entry: Back can have to load the page anew. */
 function rememberPlace() {
   const index = Boolean(document.querySelector('#index:checked'));
-  history.replaceState({ catalogue: { y: window.scrollY, index } }, '');
+  const first = document.querySelector('.projects')?.getAttribute('data-first') ?? undefined;
+  history.replaceState({ catalogue: { y: window.scrollY, index, first } }, '');
 }
 
 let moved = 0;
@@ -115,6 +116,11 @@ function restorePlace() {
   if (catalogue) {
     const index = document.getElementById('index');
     if (index instanceof HTMLInputElement && catalogue.index) index.checked = true;
+    const track = document.querySelector('.projects');
+    if (track instanceof HTMLElement && catalogue.first) {
+      track.dataset.first = catalogue.first;
+      track.dispatchEvent(new Event('restore'));
+    }
     window.scrollTo({ top: catalogue.y, behavior: 'instant' });
   }
   window.addEventListener('scroll', followPlace, { passive: true });

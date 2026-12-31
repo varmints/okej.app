@@ -44,6 +44,10 @@ const en: Messages = {
     view: 'Project view',
     covers: 'Covers',
     index: 'Index',
+    previous: 'Previous project',
+    next: 'Next project',
+    pause: 'Pause project carousel',
+    play: 'Start automatic rotation of projects',
     description:
       'Browser extensions, a synthesizer, a two-player game and Lightroom automation that I build and keep improving. Each project has a description, its platforms and notes.',
   },
