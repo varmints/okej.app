@@ -923,6 +923,20 @@ dd {
 .more {
   margin-top: 16px;
 }
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  margin-block: 1.5em;
+}
+.prose :is(th, td) {
+  padding: 0.45em 0.25em;
+  border-bottom: 1px solid currentColor;
+}
+.prose th:first-child {
+  text-align: left;
+}
 .prose li::marker {
   color: var(--accent);
 }

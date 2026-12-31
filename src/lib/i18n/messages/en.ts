@@ -5,7 +5,7 @@ const en: Messages = {
   site: {
     homeTitle: 'okej.app — Digital tools & instruments',
     description:
-      'Projects I build and keep improving: the Endlessly and BeFox&Sleep browser extensions, the Kosmische synthesizer and Lightroom automation.',
+      'Projects I build and keep improving: the Endlessly and BeFox&Sleep browser extensions, the Kosmische synthesizer, Lightroom automation and the game The Last Cut.',
     skipLink: 'Skip to content',
     newTab: 'opens in a new tab',
   },
@@ -29,7 +29,7 @@ const en: Messages = {
   },
   home: {
     title: 'Digital tools & instruments',
-    lede: 'I build browser extensions, a synthesizer and tools for editing photographs.',
+    lede: 'I build browser extensions, a synthesizer, photo editing tools and a two-player game.',
     aboutText:
       'I build small tools that each do one thing. I pick the technology to fit the goal: Svelte for the browser extensions, C++ and Flutter for sound, Python for photography. I’m happy to take on new projects and collaborations. In my notes I explain how these tools work.',
     close: 'Close',
@@ -45,7 +45,7 @@ const en: Messages = {
     covers: 'Covers',
     index: 'Index',
     description:
-      'Browser extensions, a synthesizer and Lightroom automation that I build and keep improving. Each project has a description, its platforms and notes.',
+      'Browser extensions, a synthesizer, a two-player game and Lightroom automation that I build and keep improving. Each project has a description, its platforms and notes.',
   },
   project: {
     platforms: 'Platforms',
@@ -88,7 +88,7 @@ const en: Messages = {
   },
   gateway: {
     tagline:
-      'Tools and instruments I build: browser extensions, a synthesizer and photo automation.',
+      'Tools and instruments I build: browser extensions, a synthesizer, a game and photo automation.',
     choose: 'Choose a language',
   },
 };

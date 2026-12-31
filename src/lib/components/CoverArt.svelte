@@ -1,5 +1,16 @@
 <svg width="0" height="0" class="defs" aria-hidden="true">
   <defs>
+    <symbol viewBox="0 0 400 400" id="cover-the-last-cut">
+      <g fill="none" stroke="currentColor" stroke-width="8">
+        <path
+          d="M183 28 26 185l157 157Z M183 54 52 185l131 131 M183 80 78 185l105 105 M183 106l-79 79 79 79 M183 132l-53 53 53 53 M183 158l-27 27 27 27"
+        />
+        <path
+          transform="rotate(180 200 200)"
+          d="M183 28 26 185l157 157Z M183 54 52 185l131 131 M183 80 78 185l105 105 M183 106l-79 79 79 79 M183 132l-53 53 53 53 M183 158l-27 27 27 27"
+        />
+      </g>
+    </symbol>
     <symbol viewBox="0 0 400 400" id="cover-endlessly">
       <g
         transform="translate(189 219) rotate(32)"

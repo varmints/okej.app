@@ -3,12 +3,13 @@ title: O mnie
 description: Kim jestem, co buduję i jak pracuję – jedna rzecz na projekt i testy przed każdym wydaniem – oraz jak zacząć ze mną współpracę.
 ---
 
-Mam na imię Kamil i buduję małe narzędzia oraz instrumenty. Technologię dobieram do celu, a nie odwrotnie: rozszerzenia przeglądarki powstały w Svelte, syntezator w C++ i Flutterze, a automatyzacja zdjęć w Pythonie. Następny projekt może wymagać czegoś zupełnie innego i to mi nie przeszkadza. Łączą je te same zasady: każdy robi jedną rzecz, a zanim trafi do ludzi, przechodzi testy.
+Mam na imię Kamil i buduję małe narzędzia, instrumenty i gry. Technologię dobieram do celu, a nie odwrotnie: rozszerzenia przeglądarki powstały w Svelte, syntezator w C++ i Flutterze, a automatyzacja zdjęć w Pythonie. Następny projekt może wymagać czegoś zupełnie innego i to mi nie przeszkadza. Łączą je te same zasady: każdy robi jedną rzecz, a zanim trafi do ludzi, przechodzi testy.
 
 Chętnie dołączę do nowego projektu albo zacznę współpracę. Jeśli masz pomysł lub problem do rozwiązania, [napisz do mnie](mailto:support@okej.app).
 
 ## Projekty
 
+- **[The Last Cut](/pl/projekty/the-last-cut)** – gra dla dwóch osób oparta na iterowanym dylemacie więźnia.
 - **[Endlessly](/pl/projekty/endlessly)** – rozszerzenie do Chrome, Edge i Firefoksa, które odpowiada YouTube na „Kontynuować oglądanie?”, więc muzyka i filmy grają dalej.
 - **[BeFox&Sleep](/pl/projekty/befox-and-sleep)** – rozszerzenie do Chrome i Edge, które obsługuje kolejki obserwowania, relacje, wiadomości powitalne i analizę eksportu danych z Instagrama.
 - **[Kosmische](/pl/projekty/kosmische)** – syntezator z dwoma oscylatorami i 16-krokowym sekwencerem. Gra w przeglądarce, na Windows i Androidzie oraz w DAW jako wtyczka VST3.

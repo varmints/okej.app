@@ -3,12 +3,13 @@ title: About
 description: Who I am, what I build and how I work – one job per project and tests before every release – and how to start working with me.
 ---
 
-I’m Kamil, and I build small tools and instruments. I pick the technology to fit the goal, not the other way round: the browser extensions are written in Svelte, the synthesizer in C++ and Flutter, and the photo automation in Python. The next project may need something else entirely, and that’s fine with me. They all follow the same rules: each one does one thing, and it goes through tests before it reaches anyone.
+I’m Kamil, and I build small tools, instruments and games. I pick the technology to fit the goal, not the other way round: the browser extensions are written in Svelte, the synthesizer in C++ and Flutter, and the photo automation in Python. The next project may need something else entirely, and that’s fine with me. They all follow the same rules: each one does one thing, and it goes through tests before it reaches anyone.
 
 I’m happy to join a new project or start working together. If you have an idea or a problem to solve, [write to me](mailto:support@okej.app).
 
 ## Projects
 
+- **[The Last Cut](/en/projects/the-last-cut)** – a two-player game based on the iterated prisoner’s dilemma.
 - **[Endlessly](/en/projects/endlessly)** – a Chrome, Edge and Firefox extension that answers YouTube’s “Continue watching?”, so music and videos keep playing.
 - **[BeFox&Sleep](/en/projects/befox-and-sleep)** – a Chrome and Edge extension for managing Instagram follow queues, watching stories, sending welcome messages and analyzing your data export.
 - **[Kosmische](/en/projects/kosmische)** – a synthesizer with two oscillators and a 16-step sequencer. It plays in the browser, on Windows and Android, and in a DAW as a VST3 plugin.

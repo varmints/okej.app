@@ -3,7 +3,7 @@ const pl = {
   site: {
     homeTitle: 'okej.app — Narzędzia i instrumenty',
     description:
-      'Projekty, które buduję i rozwijam: rozszerzenia przeglądarki Endlessly i BeFox&Sleep, syntezator Kosmische i automatyzacja Lightrooma.',
+      'Projekty, które buduję i rozwijam: rozszerzenia przeglądarki Endlessly i BeFox&Sleep, syntezator Kosmische, automatyzacja Lightrooma i gra The Last Cut.',
     skipLink: 'Przejdź do treści',
     newTab: 'otwiera się w nowej karcie',
   },
@@ -27,7 +27,7 @@ const pl = {
   },
   home: {
     title: 'Narzędzia i instrumenty',
-    lede: 'Tworzę rozszerzenia przeglądarki, syntezator i narzędzia do obróbki zdjęć.',
+    lede: 'Tworzę rozszerzenia przeglądarki, syntezator, narzędzia do obróbki zdjęć i grę dla dwóch osób.',
     aboutText:
       'Buduję małe narzędzia, z których każde robi jedną rzecz. Technologię dobieram do celu: rozszerzenia powstały w Svelte, dźwięk w C++ i Flutterze, a automatyzacja zdjęć w Pythonie. Chętnie podejmę się nowego projektu albo współpracy. W notatkach pokazuję, jak te narzędzia działają od środka.',
     close: 'Zamknij',
@@ -43,7 +43,7 @@ const pl = {
     covers: 'Okładki',
     index: 'Indeks',
     description:
-      'Rozszerzenia przeglądarki, syntezator i automatyzacja Lightrooma, które buduję i rozwijam. Każdy projekt ma opis, listę platform i notatki.',
+      'Rozszerzenia przeglądarki, syntezator, gra dla dwóch osób i automatyzacja Lightrooma, które buduję i rozwijam. Każdy projekt ma opis, listę platform i notatki.',
   },
   project: {
     platforms: 'Platformy',
@@ -87,7 +87,7 @@ const pl = {
   },
   gateway: {
     tagline:
-      'Narzędzia i instrumenty, które buduję: rozszerzenia przeglądarki, syntezator i automatyzacja zdjęć.',
+      'Narzędzia i instrumenty, które buduję: rozszerzenia przeglądarki, syntezator, gra i automatyzacja zdjęć.',
     choose: 'Wybierz język',
   },
 };

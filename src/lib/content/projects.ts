@@ -16,6 +16,13 @@ export interface ProjectDefinition {
 /** The projects, in catalogue order. */
 export const projectDefinitions: readonly ProjectDefinition[] = [
   {
+    id: 'the-last-cut',
+    name: 'The Last Cut',
+    platforms: ['Web'],
+    stack: ['Flutter', 'TypeScript', 'Node.js', 'WebSocket'],
+    links: [{ kind: 'app', url: 'https://lastcut.okej.app/' }],
+  },
+  {
     id: 'endlessly',
     name: 'Endlessly',
     platforms: ['Chrome', 'Edge', 'Firefox'],
