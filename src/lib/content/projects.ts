@@ -16,20 +16,6 @@ export interface ProjectDefinition {
 /** The projects, in catalogue order. */
 export const projectDefinitions: readonly ProjectDefinition[] = [
   {
-    id: 'the-last-cut',
-    name: 'The Last Cut',
-    platforms: ['Web'],
-    stack: ['Flutter', 'TypeScript', 'Node.js', 'WebSocket'],
-    links: [{ kind: 'app', url: 'https://lastcut.okej.app/' }],
-  },
-  {
-    id: 'endlessly',
-    name: 'Endlessly',
-    platforms: ['Chrome', 'Edge', 'Firefox'],
-    stack: ['WXT', 'Svelte 5', 'Tailwind 4', 'TypeScript'],
-    links: [],
-  },
-  {
     id: 'kosmische',
     name: 'Kosmische',
     platforms: ['VST3', 'Web', 'Windows', 'Android'],
@@ -45,6 +31,20 @@ export const projectDefinitions: readonly ProjectDefinition[] = [
     platforms: ['Chrome', 'Edge'],
     stack: ['WXT', 'Svelte 5', 'Tailwind', 'DaisyUI', 'TypeScript'],
     links: [{ kind: 'site', url: 'https://befoxandsleep.okej.app/' }],
+  },
+  {
+    id: 'the-last-cut',
+    name: 'The Last Cut',
+    platforms: ['Web'],
+    stack: ['Flutter', 'TypeScript', 'Node.js', 'WebSocket'],
+    links: [{ kind: 'app', url: 'https://lastcut.okej.app/' }],
+  },
+  {
+    id: 'endlessly',
+    name: 'Endlessly',
+    platforms: ['Chrome', 'Edge', 'Firefox'],
+    stack: ['WXT', 'Svelte 5', 'Tailwind 4', 'TypeScript'],
+    links: [],
   },
   {
     id: 'raw-automation',

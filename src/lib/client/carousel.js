@@ -19,16 +19,7 @@ class ProjectCarousel {
     this.root = root;
     this.track = track;
     this.toggle = toggle;
-    this.indexCards = Array.from(track.querySelectorAll('a'));
-    // Pin the opening pair only in the carousel. Keep the catalogue order for the rest.
-    const priority = [
-      'kosmische',
-      'befox-and-sleep',
-      ...this.indexCards.map(card => card.dataset.id),
-    ];
-    this.cards = [...this.indexCards].sort(
-      (a, b) => priority.indexOf(a.dataset.id) - priority.indexOf(b.dataset.id)
-    );
+    this.cards = Array.from(track.querySelectorAll('a'));
     this.position = root.querySelector('.position');
     this.status = root.querySelector('.rotation .quiet');
 
@@ -80,7 +71,7 @@ class ProjectCarousel {
     }
     const order = active
       ? [...this.cards.slice(this.first), ...this.cards.slice(0, this.first)]
-      : this.indexCards;
+      : this.cards;
     if (order.some((card, i) => this.track.children[i] !== card))
       this.track.replaceChildren(...order);
     this.update();
