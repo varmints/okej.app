@@ -2,6 +2,7 @@
 title: Kosmische — syntezator w przeglądarce, na Windows i Androida oraz jako VST3
 category: Syntezator
 summary: Dwa oscylatory, 16-krokowy sekwencer, filtr ladder, dwa LFO, delay i pogłos.
+about: 'syntezator z dwoma oscylatorami i 16-krokowym sekwencerem. Gra w przeglądarce, na Windows i Androidzie oraz w DAW jako wtyczka VST3.'
 description: Syntezator z dwoma oscylatorami, 16-krokowym sekwencerem i filtrem ladder. Działa w przeglądarce, na Windows i Androidzie oraz jako wtyczka VST3.
 ---
 

@@ -2,6 +2,7 @@
 title: BeFox&Sleep — an Instagram extension for Chrome and Edge
 category: Instagram extension
 summary: Follow queues, stories, welcome messages and analysis of your data export.
+about: 'a Chrome and Edge extension for managing Instagram follow queues, watching stories, sending welcome messages and analyzing your data export.'
 description: A Chrome and Edge extension that runs follow and unfollow queues, watches stories, sends welcome messages and analyzes your Instagram data export.
 ---
 

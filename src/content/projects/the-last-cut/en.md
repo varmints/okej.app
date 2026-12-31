@@ -2,6 +2,7 @@
 title: The Last Cut — a two-player game about trust
 category: Two-player game
 summary: The iterated prisoner’s dilemma. How will you split the loot if you might have to work together again?
+about: 'a two-player game based on the iterated prisoner’s dilemma.'
 description: The Last Cut is a two-player browser game about cooperation and trust. Play with a friend, a stranger or a bot and find out when honesty pays.
 ---
 

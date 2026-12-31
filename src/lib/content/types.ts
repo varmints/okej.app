@@ -21,6 +21,7 @@ export interface Project {
   category: string;
   /** One sentence for the link preview. */
   summary: string;
+  about?: string;
   /** Meta description. */
   description: string;
   platforms: readonly string[];

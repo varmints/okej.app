@@ -2,6 +2,7 @@
 title: BeFox&Sleep — rozszerzenie do obsługi Instagrama w Chrome i Edge
 category: Rozszerzenie do Instagrama
 summary: Kolejki obserwowania, relacje, wiadomości powitalne i analiza eksportu danych.
+about: 'rozszerzenie do Chrome i Edge, które obsługuje kolejki obserwowania, relacje, wiadomości powitalne i analizę eksportu danych z Instagrama.'
 description: Rozszerzenie do Chrome i Edge, które prowadzi kolejki obserwowania i odobserwowywania, ogląda relacje, wysyła wiadomości powitalne i analizuje eksport danych z Instagrama.
 ---
 

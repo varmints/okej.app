@@ -2,6 +2,7 @@
 title: The Last Cut — gra dla dwóch osób o zaufaniu
 category: Gra dla dwóch osób
 summary: Iterowany dylemat więźnia. Jak podzielisz się łupem, jeśli za chwilę znów możecie zagrać razem?
+about: 'gra dla dwóch osób oparta na iterowanym dylemacie więźnia.'
 description: The Last Cut to gra przeglądarkowa dla dwóch osób o współpracy i zaufaniu. Zagraj ze znajomym, losowym graczem lub botem i sprawdź, kiedy opłaca się być uczciwym.
 ---
 

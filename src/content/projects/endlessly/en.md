@@ -2,6 +2,7 @@
 title: Endlessly — the extension that answers YouTube’s “Continue watching?”
 category: Browser extension
 summary: Answers YouTube’s “Video paused. Continue watching?” prompt, so music and videos keep playing.
+about: 'a Chrome, Edge and Firefox extension that answers YouTube’s “Continue watching?”, so music and videos keep playing.'
 description: A Chrome, Edge and Firefox extension that answers YouTube’s “Continue watching?” prompt. It asks only for the storage permission and sends nothing anywhere.
 ---
 

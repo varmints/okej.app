@@ -5,6 +5,16 @@ import { href, parsePublicPath } from '#lib/i18n/routes';
 import { getNote, getNotes, getPage, getProjects, isCalendarDate } from './content';
 
 describe('content', () => {
+  it('lists every project on About in catalogue order', () => {
+    for (const locale of locales) {
+      const html = getPage(locale, 'about').html;
+      const links = [...html.matchAll(/<li><strong><a href="([^"]+)">/g)].map(match => match[1]);
+      expect(links).toEqual(
+        getProjects(locale).map(project => href(locale, 'projects', project.slug))
+      );
+    }
+  });
+
   it('has every project in every language, in the same order', () => {
     const ids = getProjects('en').map(project => project.id);
     expect(ids.length).toBeGreaterThan(0);

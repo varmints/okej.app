@@ -2,6 +2,7 @@
 title: RAW Automation — script-driven batch RAW editing in Lightroom Classic
 category: Photo automation
 summary: 'Batch RAW editing: a script sets the parameters, Lightroom renders in the background.'
+about: 'a Lightroom Classic plugin and Python scripts for batch RAW editing, with no clicking for each trial of the adjustments.'
 description: A Lightroom Classic plugin and Python scripts for batch RAW editing. A script sets the develop parameters and Lightroom renders previews and JPEGs in the background.
 ---
 

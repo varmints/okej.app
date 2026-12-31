@@ -2,6 +2,7 @@
 title: RAW Automation — seryjna obróbka RAW w Lightroom Classic sterowana skryptami
 category: Automatyzacja zdjęć
 summary: 'Seryjna obróbka RAW: skrypt ustawia parametry, Lightroom renderuje w tle.'
+about: 'wtyczka do Lightroom Classic i skrypty w Pythonie do seryjnej obróbki plików RAW, bez klikania przy każdej próbie ustawień.'
 description: Wtyczka do Lightroom Classic i skrypty w Pythonie do seryjnej obróbki RAW. Skrypt ustawia parametry wywołania, a Lightroom renderuje podglądy i pliki JPEG w tle.
 ---
 

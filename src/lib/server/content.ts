@@ -5,7 +5,7 @@ import { projectDefinitions, type ProjectDefinition } from '#lib/content/project
 import type { Note, Page, Project } from '#lib/content/types';
 import { isLocale, locales, type Locale } from '#lib/i18n/locales';
 import { t } from '#lib/i18n/messages';
-import { alternates } from '#lib/i18n/routes';
+import { alternates, href } from '#lib/i18n/routes';
 import { site } from '#lib/site';
 
 /* Markdown with YAML front matter: src/content/<kind>/<id>/<locale>.md. The files are read when
@@ -90,12 +90,15 @@ function readSource(file: string, raw: string): Source {
     fail(file, 'the front matter must be a YAML mapping');
   }
 
+  const content = file.endsWith(`/pages/about/${locale}.md`)
+    ? body.replace(/^\{\{projects\}\}$/m, () => projectList(locale))
+    : body;
   return {
     file,
     id,
     locale,
     data: data as Record<string, unknown>,
-    html: markdown.parse(body, { async: false, renderer: new ArticleRenderer(locale) }),
+    html: markdown.parse(content, { async: false, renderer: new ArticleRenderer(locale) }),
   };
 }
 
@@ -153,7 +156,7 @@ function date(source: Source, key: string): string {
   return value;
 }
 
-const projectKeys = ['title', 'category', 'summary', 'description'];
+const projectKeys = ['title', 'category', 'summary', 'description', 'about'];
 
 /**
  * @param definition
@@ -170,6 +173,7 @@ function toProject(definition: ProjectDefinition, source: Source): Project {
     title: text(source, 'title'),
     category: text(source, 'category'),
     summary: text(source, 'summary'),
+    ...(source.data.about === undefined ? {} : { about: text(source, 'about') }),
     description: text(source, 'description'),
     platforms: definition.platforms,
     stack: definition.stack,
@@ -278,6 +282,19 @@ function loadNotes(): readonly Note[] {
 }
 
 const pageKeys = ['title', 'description'];
+
+/**
+ * @param locale
+ * @returns The About page's Markdown list in catalogue order.
+ */
+function projectList(locale: Locale): string {
+  return getProjects(locale)
+    .map(project => {
+      const path = href(locale, 'projects', project.slug);
+      return `- **[${project.name}](${path})** – ${project.about ?? project.summary}`;
+    })
+    .join('\n');
+}
 
 /** @returns The standalone pages, such as About, in each language. */
 function loadPages(): readonly Page[] {

@@ -2,6 +2,7 @@
 title: Endlessly — rozszerzenie, które odpowiada YouTube na „Kontynuować oglądanie?”
 category: Rozszerzenie przeglądarki
 summary: Odpowiada YouTube na „Kontynuować oglądanie?”, więc muzyka i filmy grają dalej.
+about: 'rozszerzenie do Chrome, Edge i Firefoksa, które odpowiada YouTube na „Kontynuować oglądanie?”, więc muzyka i filmy grają dalej.'
 description: Rozszerzenie do Chrome, Edge i Firefoksa, które odpowiada YouTube na „Kontynuować oglądanie?”. Prosi tylko o uprawnienie storage i niczego nie wysyła.
 ---
 

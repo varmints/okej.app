@@ -49,7 +49,9 @@ npm run dev
   w ich repozytoriach): jedna notatka opisuje jedną większą nowość albo kilka zmian tego samego
   projektu, z datą z dnia publikacji. Notatkę napisaną wcześniej zostawia się z `draft: true`
   i datą swojego terminu, a w dniu publikacji usuwa się `draft` i wdraża stronę.
-- **O mnie:** `src/content/pages/about/pl.md` i `en.md`.
+- **O mnie:** `src/content/pages/about/pl.md` i `en.md`. Znacznik `{{projects}}` wstawia listę
+  w kolejności z katalogu. Opis pochodzi z opcjonalnego pola `about` w pliku projektu
+  w danym języku. Gdy go brakuje, strona używa `summary`.
 - **Dane strony:** `src/lib/site.ts` (autor, e-mail, GitHub, Instagram). Puste pola są ukrywane.
 - Budowanie przerywa się na nieznanym polu, złej dacie, brakującej wersji projektu albo powtórzonym
   `slug`, z nazwą pliku w komunikacie.

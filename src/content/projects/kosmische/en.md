@@ -2,6 +2,7 @@
 title: Kosmische — a synthesizer for the browser, Windows, Android and VST3
 category: Synthesizer
 summary: Two oscillators, a 16-step sequencer, a ladder filter, two LFOs, delay and reverb.
+about: 'a synthesizer with two oscillators and a 16-step sequencer. It plays in the browser, on Windows and Android, and in a DAW as a VST3 plugin.'
 description: A synthesizer with two oscillators, a 16-step sequencer and a ladder filter. It runs in the browser, on Windows and Android, and as a VST3 plugin.
 ---
 
