@@ -9,10 +9,10 @@ I’m happy to join a new project or start working together. If you have an idea
 
 ## Projects
 
+- **[Kosmische](/en/projects/kosmische)** – a synthesizer with two oscillators and a 16-step sequencer. It plays in the browser, on Windows and Android, and in a DAW as a VST3 plugin.
+- **[BeFox&Sleep](/en/projects/befox-and-sleep)** – a Chrome and Edge extension for managing Instagram follow queues, watching stories, sending welcome messages and analyzing your data export.
 - **[The Last Cut](/en/projects/the-last-cut)** – a two-player game based on the iterated prisoner’s dilemma.
 - **[Endlessly](/en/projects/endlessly)** – a Chrome, Edge and Firefox extension that answers YouTube’s “Continue watching?”, so music and videos keep playing.
-- **[BeFox&Sleep](/en/projects/befox-and-sleep)** – a Chrome and Edge extension for managing Instagram follow queues, watching stories, sending welcome messages and analyzing your data export.
-- **[Kosmische](/en/projects/kosmische)** – a synthesizer with two oscillators and a 16-step sequencer. It plays in the browser, on Windows and Android, and in a DAW as a VST3 plugin.
 - **[RAW Automation](/en/projects/raw-automation)** – a Lightroom Classic plugin and Python scripts for batch RAW editing, with no clicking for each trial of the adjustments.
 
 ## How I work

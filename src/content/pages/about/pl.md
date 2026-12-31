@@ -9,10 +9,10 @@ Chętnie dołączę do nowego projektu albo zacznę współpracę. Jeśli masz p
 
 ## Projekty
 
+- **[Kosmische](/pl/projekty/kosmische)** – syntezator z dwoma oscylatorami i 16-krokowym sekwencerem. Gra w przeglądarce, na Windows i Androidzie oraz w DAW jako wtyczka VST3.
+- **[BeFox&Sleep](/pl/projekty/befox-and-sleep)** – rozszerzenie do Chrome i Edge, które obsługuje kolejki obserwowania, relacje, wiadomości powitalne i analizę eksportu danych z Instagrama.
 - **[The Last Cut](/pl/projekty/the-last-cut)** – gra dla dwóch osób oparta na iterowanym dylemacie więźnia.
 - **[Endlessly](/pl/projekty/endlessly)** – rozszerzenie do Chrome, Edge i Firefoksa, które odpowiada YouTube na „Kontynuować oglądanie?”, więc muzyka i filmy grają dalej.
-- **[BeFox&Sleep](/pl/projekty/befox-and-sleep)** – rozszerzenie do Chrome i Edge, które obsługuje kolejki obserwowania, relacje, wiadomości powitalne i analizę eksportu danych z Instagrama.
-- **[Kosmische](/pl/projekty/kosmische)** – syntezator z dwoma oscylatorami i 16-krokowym sekwencerem. Gra w przeglądarce, na Windows i Androidzie oraz w DAW jako wtyczka VST3.
 - **[RAW Automation](/pl/projekty/raw-automation)** – wtyczka do Lightroom Classic i skrypty w Pythonie do seryjnej obróbki plików RAW, bez klikania przy każdej próbie ustawień.
 
 ## Jak pracuję
